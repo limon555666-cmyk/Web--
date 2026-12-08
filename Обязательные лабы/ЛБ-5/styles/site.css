@@ -114,24 +114,29 @@ h3 { font-size: clamp(1.75rem, 3vw, 2.45rem); }
 .quick-grid a { text-underline-offset: 0.24em; }
 .quick-grid p { margin-top: 0.35rem; color: var(--muted); }
 
-.page-intro { padding-block: clamp(2.5rem, 7vw, 5.7rem) clamp(2rem, 5vw, 3.6rem); background: #efe1d2; border-bottom: 1px solid var(--line); }
-.page-intro h1 { margin-block: 0.35rem 0.85rem; font-size: clamp(3.35rem, 7vw, 6.6rem); }
-.page-intro p:not(.overline) { max-width: 42rem; color: var(--muted); font-size: 1.08rem; }
-.menu-intro {
+.page-intro {
+    padding-block: clamp(2.5rem, 7vw, 5.7rem) clamp(2rem, 5vw, 3.6rem);
     min-height: 18rem;
     display: grid;
     align-items: center;
     color: #fff3e4;
     background: linear-gradient(90deg, #26160ff2, #26160fc4 42%, #26160f31 100%),
-        var(--menu-photo) center 52% / cover no-repeat, #342016;
+        var(--intro-photo) var(--intro-focus, center 52%) / cover no-repeat, #342016;
+    border-bottom: 1px solid var(--line);
 }
-.menu-intro p:not(.overline) { color: #f7e6d5; }
-.menu-intro .overline { color: #f3cba8; }
-.menu-intro-overview { --menu-photo: url("../images/coffee.webp"); }
-.menu-intro-coffee { --menu-photo: url("../images/menu/intro-coffee.webp"); }
-.menu-intro-drinks { --menu-photo: url("../images/menu/intro-drinks.webp"); }
-.menu-intro-desserts { --menu-photo: url("../images/menu/intro-desserts.webp"); }
-.menu-intro-breakfast { --menu-photo: url("../images/menu/intro-breakfast.webp"); }
+.page-intro h1 { margin-block: 0.35rem 0.85rem; font-size: clamp(3.35rem, 7vw, 6.6rem); }
+.page-intro p:not(.overline) { max-width: 42rem; color: #f7e6d5; font-size: 1.08rem; }
+.page-intro .overline { color: #f3cba8; }
+.intro-about { --intro-photo: url("../images/sections/about.webp"); --intro-focus: center 57%; }
+.intro-activities { --intro-photo: url("../images/sections/activities.webp"); --intro-focus: center 58%; --intro-focus-mobile: 74% center; }
+.intro-gallery { --intro-photo: url("../images/sections/gallery.webp"); --intro-focus: center 55%; }
+.intro-reviews { --intro-photo: url("../images/sections/reviews.webp"); --intro-focus: center 58%; --intro-focus-mobile: 70% center; }
+.intro-contacts { --intro-photo: url("../images/sections/contacts.webp"); --intro-focus: center 47%; --intro-focus-mobile: 79% center; }
+.intro-menu { --intro-photo: url("../images/coffee.webp"); }
+.intro-coffee { --intro-photo: url("../images/menu/intro-coffee.webp"); }
+.intro-drinks { --intro-photo: url("../images/menu/intro-drinks.webp"); }
+.intro-desserts { --intro-photo: url("../images/menu/intro-desserts.webp"); }
+.intro-breakfast { --intro-photo: url("../images/menu/intro-breakfast.webp"); }
 .flow > * + * { margin-top: 1rem; }
 .copy { max-width: 44rem; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 0.45rem; padding: clamp(1.05rem, 2.4vw, 1.6rem); }
@@ -205,7 +210,11 @@ h3 { font-size: clamp(1.75rem, 3vw, 2.45rem); }
     .hero-image { object-position: 63% center; }
     .hero::after { background: linear-gradient(90deg, #1d100df5, #21120c66); }
     .top-hours { max-width: 10rem; }
-    .menu-intro { min-height: 14rem; background-position: center, 60% center, center; }
+    .page-intro {
+        min-height: 14rem;
+        background-image: linear-gradient(90deg, #26160ff0, #26160fa6), var(--intro-photo);
+        background-position: center, var(--intro-focus-mobile, 63% center);
+    }
     .item-top { flex-wrap: wrap; gap: 0.28rem 0.6rem; }
     .split, .quick-grid, .review-grid { grid-template-columns: 1fr; }
     .feature { min-height: 18rem; }
