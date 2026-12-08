@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Визитка студента ВГТУ — Дмитрий Мисюра</title>
     <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
 </head>
 <body>
 <main>
@@ -15,8 +16,12 @@
             <p class="subtitle">Визитка студента ВГТУ</p>
             <h1>Мисюра Дмитрий Алексеевич</h1>
             <address><a href="mailto:limon555666@mail.ru">limon555666@mail.ru</a></address>
-            <nav aria-label="Ссылки">
+            <nav aria-label="Разделы визитки">
                 <ul>
+                    <li><a class="button" href="#exercises">Учебные упражнения</a></li>
+                    <li><a class="button" href="projects.html">Мои проекты</a></li>
+                    <li><a class="button" href="#contact">Связаться со мной</a></li>
+                    <li><a class="button" href="account.html">Личный кабинет</a></li>
                     <li><a href="work.html">Рабочая страница</a></li>
                     <li><a href="https://cchgeu.ru/">Сайт ВГТУ</a></li>
                 </ul>
@@ -68,6 +73,27 @@
                 </details>
             </li>
         </ol>
+    </section>
+
+    <section aria-labelledby="contact">
+        <h2 id="contact">Связаться со мной</h2>
+        <form id="contact-form" method="post" action="mailto:limon555666@mail.ru" enctype="text/plain">
+            <label>Имя <input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Почта <input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+            <label>Сообщение <textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+            <button type="submit">Открыть черновик письма</button>
+        </form>
+        <p>Письмо можно отправить из почтового приложения.</p>
+    </section>
+
+    <section aria-labelledby="exercises">
+        <h2 id="exercises">Учебные упражнения</h2>
+        <div class="actions">
+            <button type="button" id="greet">Поздороваться</button>
+            <button type="button" id="press">Нажми меня</button>
+            <button type="button" id="count">Счётчик кликов</button>
+            <output id="clicks" for="count" aria-live="polite">0</output>
+        </div>
     </section>
 </main>
 </body>

@@ -3,11 +3,12 @@ import { SessionForm, useSession } from "./Session";
 
 export default function App() {
   const session = useSession();
+  const htmlLab = window.location.pathname === "/lab/account.html";
   return (
     <main>
-      <nav className="actions">
-        <a href="/profile.html">Визитка</a>
-        <a href="/projects.html">Мои проекты</a>
+      <nav className="actions" aria-label="Навигация">
+        <a href={htmlLab ? "/lab/index.html" : "/profile.html"}>Визитка</a>
+        <a href={htmlLab ? "/lab/projects.html" : "/projects.html"}>Мои проекты</a>
       </nav>
       <h1>Личный кабинет</h1>
       {session.signedIn ? (

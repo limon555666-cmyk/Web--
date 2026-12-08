@@ -61,7 +61,8 @@ a:hover {
 nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.1rem;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
     margin: 0.6rem 0 0;
     padding: 0;
     list-style: none;
@@ -107,6 +108,103 @@ summary {
 
 .answer {
     margin: 0 0 0.75rem;
+}
+
+form {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 32rem;
+}
+
+form label {
+    display: grid;
+    gap: 0.2rem;
+}
+
+input, textarea, select, button {
+    font: inherit;
+}
+
+input, textarea, select {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #9a7a61;
+    border-radius: 0.35rem;
+    color: #38281f;
+    background: #fffbf6;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.button, button {
+    display: inline-block;
+    justify-self: start;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #75401f;
+    border-radius: 0.35rem;
+    color: #fffbf6;
+    background: #75401f;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover, button:hover {
+    color: #fffbf6;
+    background: #48250f;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+:is(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid #48250f;
+    outline-offset: 3px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.password-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem;
+}
+
+.password-control label {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.todo-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.todo-column {
+    margin: 0;
+    padding: 0.8rem;
+    border: 1px solid #d5c1ab;
+    border-radius: 0.35rem;
+    overflow-wrap: anywhere;
+}
+
+.todo-column h3 {
+    margin-top: 0;
+}
+
+.task-list li {
+    margin-block: 0.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
