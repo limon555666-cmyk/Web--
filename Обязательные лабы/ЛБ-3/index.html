@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Визитка студента ВГТУ — Дмитрий Мисюра</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+    <header class="profile">
+        <img class="portrait" src="images/photo.jpg" width="640" height="853"
+             alt="Фотография Дмитрия Мисюры">
+        <div>
+            <p class="subtitle">Визитка студента ВГТУ</p>
+            <h1>Мисюра Дмитрий Алексеевич</h1>
+            <address><a href="mailto:limon555666@mail.ru">limon555666@mail.ru</a></address>
+            <nav aria-label="Ссылки">
+                <ul>
+                    <li><a href="work.html">Рабочая страница</a></li>
+                    <li><a href="https://cchgeu.ru/">Сайт ВГТУ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section aria-labelledby="about">
+        <h2 id="about">О себе</h2>
+        <dl>
+            <dt>Мой вуз</dt>
+            <dd>Воронежский государственный технический университет (ВГТУ)</dd>
+            <dt>Моя группа</dt>
+            <dd>БРПО-262</dd>
+            <dt>Моя будущая профессия</dt>
+            <dd>Инженер по машинному обучению (<span lang="en">ML Engineer</span>)</dd>
+            <dt>Мои увлечения</dt>
+            <dd>
+                <ul class="hobbies">
+                    <li>Спорт</li>
+                    <li>Программирование</li>
+                    <li>Видеомонтаж</li>
+                </ul>
+            </dd>
+        </dl>
+        <p>Я доволен выбором университета.</p>
+    </section>
+
+    <!-- Ответы раскрываются при выборе вопроса. -->
+    <section aria-labelledby="questions">
+        <h2 id="questions">Контрольные вопросы</h2>
+        <ol class="questions">
+            <li>
+                <details>
+                    <summary>Почему текст между <code>&lt;!--</code> и <code>--&gt;</code> не отображается?</summary>
+                    <p class="answer">Эти обозначения ограничивают HTML-комментарий. Браузер создаёт узел комментария и пропускает его при отрисовке страницы. Сам текст можно увидеть в исходном коде.</p>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary>Что произойдёт, если разместить <code>&lt;p&gt;</code> внутри <code>&lt;head&gt;</code>?</summary>
+                    <p class="answer">Это ошибка разметки. При разборе HTML браузер завершает <code>&lt;head&gt;</code>, создаёт <code>&lt;body&gt;</code> и помещает абзац в него. Текст абзаца обычно отображается, потому что браузер исправляет структуру документа.</p>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary>Что такое <code>&lt;main&gt;</code> и для чего он нужен?</summary>
+                    <p class="answer">Элемент <code>&lt;main&gt;</code> обозначает основное содержимое страницы. Он помогает средствам чтения с экрана находить основную часть документа.</p>
+                </details>
+            </li>
+        </ol>
+    </section>
+</main>
+</body>
+</html>

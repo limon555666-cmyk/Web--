@@ -1,0 +1,11 @@
+.idea/
+node_modules/
+dist/
+.runtime/
+data/
+.env
+.env.*
+!.env.example
+!.env.production.example
+.web-publish/
+.web-qa/

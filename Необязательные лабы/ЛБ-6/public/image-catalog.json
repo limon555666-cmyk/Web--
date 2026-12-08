@@ -1,0 +1,20 @@
+[
+  {
+    "id": "profile",
+    "tags": "html визитка сайт profile portfolio",
+    "alt": "Визитка",
+    "image": "/images/profile-card.png"
+  },
+  {
+    "id": "projects",
+    "tags": "проекты карточки projects",
+    "alt": "Карточка проекта",
+    "image": "/images/projects-card.png"
+  },
+  {
+    "id": "form",
+    "tags": "форма контакты form contact html",
+    "alt": "Форма обратной связи",
+    "image": "/images/form-card.png"
+  }
+]

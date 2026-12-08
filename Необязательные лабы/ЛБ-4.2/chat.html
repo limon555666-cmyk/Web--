@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Чат-заготовка</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/vendor/htmx.min.js"></script>
+    <script defer src="/chat.js"></script>
+</head>
+<body>
+<main>
+    <nav><a href="/">Визитка</a></nav>
+    <h1>Чат-заготовка</h1>
+    <section>
+        <h2>Сообщения</h2>
+        <ol id="messages" aria-live="polite"></ol>
+        <form hx-post="/fragments/new-message.html" hx-target="#messages" hx-swap="beforeend"
+              hx-indicator="#sending" hx-disabled-elt="find button" data-reset>
+            <label>Сообщение <input name="message" maxlength="200" required></label>
+            <button type="submit">Отправить</button>
+            <span id="sending" class="htmx-indicator" role="status">Отправляю…</span>
+        </form>
+    </section>
+    <section>
+        <h2>История</h2>
+        <ol id="history" aria-live="polite"></ol>
+        <div id="history-next">
+            <button hx-get="/fragments/pagination.html" hx-target="#history" hx-swap="beforeend"
+                    hx-indicator="#loading-history" hx-disabled-elt="this">Загрузить ещё</button>
+        </div>
+        <span id="loading-history" class="htmx-indicator" role="status">Загружаю…</span>
+    </section>
+    <section>
+        <h2>Поиск по чату</h2>
+        <label>Запрос <input type="search" name="q" maxlength="100" hx-get="/fragments/search-results.html"
+                             hx-trigger="input changed delay:300ms" hx-target="#results" hx-sync="this:replace"></label>
+        <div id="results" aria-live="polite"></div>
+    </section>
+    <section>
+        <h2>Комментарий к визитке</h2>
+        <ol id="comments" aria-live="polite"></ol>
+        <form hx-post="/fragments/new-comment.html" hx-target="#comments" hx-swap="beforeend" data-reset>
+            <label>Комментарий <input name="message" maxlength="200" required></label>
+            <button type="submit">Добавить комментарий</button>
+        </form>
+    </section>
+    <p id="request-error" role="alert"></p>
+</main>
+</body>
+</html>

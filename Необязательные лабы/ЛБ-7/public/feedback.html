@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Форма обратной связи</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+    <nav class="actions"><a href="/profile.html">Визитка</a><a href="/feedback">Отзывы</a></nav>
+    <h1>Форма обратной связи</h1>
+    <form method="post" action="/api/feedback">
+        <label>Имя <input name="name" required maxlength="100"></label>
+        <label>Почта <input type="email" name="email" required maxlength="200"></label>
+        <label>Сообщение <textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+        <button>Отправить</button>
+    </form>
+</main>
+</body>
+</html>

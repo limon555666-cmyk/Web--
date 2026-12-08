@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мисюра Дмитрий Алексеевич — личная страница</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body class="home">
+<main>
+    <header class="profile">
+        <img class="portrait" src="images/photo.jpg" alt="Фотография Дмитрия Мисюры" width="160" height="213">
+        <div>
+            <p class="subtitle">Введение в HTML</p>
+            <h1>Мисюра Дмитрий Алексеевич</h1>
+            <address><a href="mailto:limon555666@mail.ru">limon555666@mail.ru</a></address>
+            <nav aria-label="Ссылки">
+                <ul>
+                    <li><a href="chat.html">Чат-заготовка</a></li>
+                    <li><a href="projects.html">Мои проекты</a></li>
+                    <li><a href="work.html">Рабочая страница</a></li>
+                    <li><a href="https://cchgeu.ru/">Сайт ВГТУ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section aria-labelledby="about">
+        <h2 id="about">О себе</h2>
+        <dl>
+            <dt>Мой вуз</dt>
+            <dd>Воронежский государственный технический университет (ВГТУ)</dd>
+            <dt>Моя группа</dt>
+            <dd>БРПО-262</dd>
+            <dt>Моя будущая профессия</dt>
+            <dd><span lang="en">ML Engineer</span> (инженер по машинному обучению)</dd>
+            <dt>Мои увлечения</dt>
+            <dd><ul><li>Спорт</li><li>Программирование</li><li>Видеомонтаж</li></ul></dd>
+        </dl>
+        <p>Я доволен выбором университета.</p>
+    </section>
+
+    <!-- Ответы раскрываются при нажатии на текст вопроса. -->
+    <section aria-labelledby="questions">
+        <h2 id="questions">Контрольные вопросы</h2>
+        <ol class="questions">
+            <li>
+                <details>
+                    <summary>Почему в браузере не отображается текст между <code>&lt;!--</code> и <code>--&gt;</code>?</summary>
+                    <p class="answer">Эти обозначения ограничивают HTML-комментарий. Браузер создаёт для него узел комментария и пропускает его при отображении страницы.</p>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary>Что произойдёт, если разместить тег <code>&lt;p&gt;</code> внутри <code>&lt;head&gt;</code>?</summary>
+                    <p class="answer">Это ошибка разметки. При разборе HTML браузер автоматически завершит <code>&lt;head&gt;</code>, создаст <code>&lt;body&gt;</code> и поместит абзац в него. Текст абзаца отобразится на странице.</p>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary>Что такое элемент <code>&lt;main&gt;</code> и для чего он нужен?</summary>
+                    <p class="answer">Элемент <code>&lt;main&gt;</code> обозначает основное содержимое страницы. Он помогает средствам чтения с экрана находить основную часть документа.</p>
+                </details>
+            </li>
+        </ol>
+    </section>
+    <section aria-labelledby="contact">
+        <h2 id="contact">Связаться со мной</h2>
+        <form id="contact-form" method="post" action="mailto:limon555666@mail.ru" enctype="text/plain">
+            <label>Имя <input type="text" name="name" required maxlength="100"></label>
+            <label>Почта <input type="email" name="email" required maxlength="200"></label>
+            <label>Сообщение <textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+            <button type="submit">Отправить</button>
+        </form>
+        <p>Форма открывает почтовое приложение для отправки сообщения.</p>
+    </section>
+    <section aria-labelledby="interactive-title">
+        <h2 id="interactive-title">Практика JavaScript</h2>
+        <div class="actions">
+            <button type="button" id="greet">Поздороваться</button>
+            <button type="button" id="myBtn">Нажми меня</button>
+            <button type="button" id="count">Счётчик кликов</button>
+            <output id="clicks" for="count" aria-live="polite">0</output>
+        </div>
+    </section>
+</main>
+</body>
+</html>
