@@ -17,7 +17,7 @@ popd
 
 set "OPEN_ARG=--open"
 if /i "%~1"=="--no-open" set "OPEN_ARG="
-"%NODE_EXE%" "%~dp0Обязательные лабы\ЛБ-3\server.mjs" %OPEN_ARG%
+"%NODE_EXE%" "%~dp0Обязательные лабы\ЛБ-3\materials\server.mjs" %OPEN_ARG%
 if errorlevel 1 goto :failed
 exit /b 0
 

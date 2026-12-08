@@ -2,9 +2,9 @@ import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createApp } from '../../Необязательные лабы/ЛБ-11/server.js';
+import { createApp } from '../../../Необязательные лабы/ЛБ-11/server.js';
 
-const lab = path.dirname(fileURLToPath(import.meta.url));
+const lab = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const previous = path.resolve(lab, '../../Необязательные лабы/ЛБ-11');
 const port = Number(process.env.LAB3_PORT || 5001);
 
@@ -19,11 +19,16 @@ try {
     const account = builtAccount
         .replace('<title>Деплой и окружения — Мисюра Дмитрий</title>',
             '<title>Личный кабинет — Дмитрий Мисюра</title>')
-        .replace('href="/styles.css"', 'href="/lab/styles.css"');
+        .replace('href="/styles.css"', 'href="/lab/materials/styles.css"');
     const app = await createApp(process.env);
     app.get('/lab/account.html', (_request, response) => response.type('html').send(account));
     app.get('/lab/', (_request, response) => response.redirect('/lab/index.html'));
-    for (const file of ['index.html', 'work.html', 'projects.html', 'styles.css', 'script.js', 'images/photo.jpg']) {
+    app.get('/lab/materials/account.html', (_request, response) => response.redirect('/lab/account.html'));
+    app.get('/lab/projects.html', (_request, response) => response.redirect('/lab/materials/projects.html'));
+    for (const file of [
+        'index.html', 'work.html', 'materials/projects.html', 'materials/exercises.html',
+        'materials/styles.css', 'materials/contact.js', 'materials/script.js', 'materials/images/photo.jpg',
+    ]) {
         app.get('/lab/' + file, (_request, response) => response.sendFile(path.join(lab, file)));
     }
 
