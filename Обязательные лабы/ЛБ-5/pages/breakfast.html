@@ -25,7 +25,7 @@
         <!-- div: Группировка элементов для CSS-сетки или выравнивания. -->
         <div class="wrap topline">
             <!-- a: Ссылка для перехода к странице, разделу или карте. -->
-            <a class="brand" href="../index.html" aria-label="Он кафе, главная"><!-- span: Строчный элемент внутри текста или декоративный знак. --> <span class="brand-mark" aria-hidden="true"></span>Он кафе</a>
+            <a class="brand" href="../index.html" aria-label="Он кафе, главная"><!-- span: Декоративный знак кофейни. --> <span class="brand-mark" aria-hidden="true"><!-- span: Линия пара над чашкой. --> <span class="brand-steam"></span></span><!-- span: Название кофейни. --> <span class="brand-name">Он кафе</span></a>
             <!-- nav: Блок навигации со ссылками. -->
             <nav aria-label="Основная навигация">
                 <!-- ul: Ненумерованный список ссылок. -->
@@ -47,13 +47,17 @@
                 </ul>
             </nav>
             <!-- p: Абзац текста. -->
-            <p class="top-hours">Воронеж · 8:00–22:00</p>
+            <p class="top-hours">
+                <!-- a: Полный учебный адрес и переход к контактам. -->
+                <a class="top-address" href="contacts.html#route">г. Воронеж, Кофейный переулок, 5</a>
+                Ежедневно 8:00–22:00
+            </p>
         </div>
     </header>
     <!-- main: Основное содержимое страницы и цель ссылки пропуска навигации. -->
     <main id="content" tabindex="-1">
         <!-- header: Шапка сайта или вводная часть страницы. -->
-        <header class="page-intro"><!-- div: Группировка элементов для CSS-сетки или выравнивания. --> <div class="wrap">
+        <header class="page-intro menu-intro menu-intro-breakfast"><!-- div: Группировка элементов для CSS-сетки или выравнивания. --> <div class="wrap">
         <!-- p: Абзац текста. -->
         <p class="overline">Меню</p>
         <!-- h1: Главный заголовок страницы. -->
@@ -75,31 +79,55 @@
 <a href="breakfast.html" aria-current="page">Завтраки</a></nav>
         <!-- div: Группировка элементов для CSS-сетки или выравнивания. -->
         <div class="copy flow"><!-- div: Группировка элементов для CSS-сетки или выравнивания. --> <div><!-- article: Самостоятельная карточка блюда, отзыва или раздела меню. --> <article class="menu-item">
+            <!-- img: Фотография позиции меню, название указано рядом. -->
+            <img src="../images/menu/porridge.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <!-- div: Название, цена и состав блюда. -->
+            <div class="item-copy">
             <!-- div: Группировка элементов для CSS-сетки или выравнивания. -->
             <div class="item-top"><!-- h3: Заголовок подраздела или карточки. --> <h3>Овсяная каша с яблоком</h3><!-- strong: Выделение важного значения, например цены. --> <strong>350 ₽</strong></div>
             <!-- p: Абзац текста. -->
             <p><!-- span: Строчный элемент внутри текста или декоративный знак. --> <span class="dish-size">270 г</span> · Овсяные хлопья, молоко, печёное яблоко и корица.</p>
+
+            </div>
         </article>
 <!-- article: Самостоятельная карточка блюда, отзыва или раздела меню. -->
 <article class="menu-item">
+            <!-- img: Фотография позиции меню, название указано рядом. -->
+            <img src="../images/menu/syrniki.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <!-- div: Название, цена и состав блюда. -->
+            <div class="item-copy">
             <!-- div: Группировка элементов для CSS-сетки или выравнивания. -->
             <div class="item-top"><!-- h3: Заголовок подраздела или карточки. --> <h3>Сырники со сметаной</h3><!-- strong: Выделение важного значения, например цены. --> <strong>420 ₽</strong></div>
             <!-- p: Абзац текста. -->
             <p><!-- span: Строчный элемент внутри текста или декоративный знак. --> <span class="dish-size">210 г</span> · Творог, яйцо, рисовая мука, сметана и ягодный джем.</p>
+
+            </div>
         </article>
 <!-- article: Самостоятельная карточка блюда, отзыва или раздела меню. -->
 <article class="menu-item">
+            <!-- img: Фотография позиции меню, название указано рядом. -->
+            <img src="../images/menu/scrambled-eggs.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <!-- div: Название, цена и состав блюда. -->
+            <div class="item-copy">
             <!-- div: Группировка элементов для CSS-сетки или выравнивания. -->
             <div class="item-top"><!-- h3: Заголовок подраздела или карточки. --> <h3>Скрембл на тосте</h3><!-- strong: Выделение важного значения, например цены. --> <strong>440 ₽</strong></div>
             <!-- p: Абзац текста. -->
             <p><!-- span: Строчный элемент внутри текста или декоративный знак. --> <span class="dish-size">245 г</span> · Яйца, пшеничный хлеб, сливочное масло, руккола и томаты.</p>
+
+            </div>
         </article>
 <!-- article: Самостоятельная карточка блюда, отзыва или раздела меню. -->
 <article class="menu-item">
+            <!-- img: Фотография позиции меню, название указано рядом. -->
+            <img src="../images/menu/waffle.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <!-- div: Название, цена и состав блюда. -->
+            <div class="item-copy">
             <!-- div: Группировка элементов для CSS-сетки или выравнивания. -->
             <div class="item-top"><!-- h3: Заголовок подраздела или карточки. --> <h3>Вафля с ветчиной</h3><!-- strong: Выделение важного значения, например цены. --> <strong>510 ₽</strong></div>
             <!-- p: Абзац текста. -->
             <p><!-- span: Строчный элемент внутри текста или декоративный знак. --> <span class="dish-size">245 г</span> · Картофельная вафля, ветчина, яйцо и сметанный соус.</p>
+
+            </div>
         </article></div></div>
     </section>
     </main>
@@ -108,7 +136,7 @@
         <!-- div: Группировка элементов для CSS-сетки или выравнивания. -->
         <div class="wrap footer-inner">
             <!-- a: Ссылка для перехода к странице, разделу или карте. -->
-            <a class="brand" href="../index.html">Он кафе</a>
+            <a class="brand" href="../index.html"><!-- span: Декоративный знак кофейни. --> <span class="brand-mark" aria-hidden="true"><!-- span: Линия пара над чашкой. --> <span class="brand-steam"></span></span><!-- span: Название кофейни. --> <span class="brand-name">Он кафе</span></a>
             <!-- p: Абзац текста. -->
             <p>Воронеж · ежедневно 8:00–22:00</p>
             <!-- p: Абзац текста. -->
