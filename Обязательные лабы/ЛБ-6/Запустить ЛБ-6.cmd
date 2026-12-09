@@ -2,6 +2,9 @@
 chcp 65001 >nul
 setlocal
 
+powershell.exe -NoProfile -NonInteractive -Command "$url='http://127.0.0.1:8006/'; try { $page=Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 1; if($page.StatusCode -eq 200 -and $page.Content.Contains('styles/guestbook.css')){ Start-Process $url; exit 0 } } catch {} ; exit 1"
+if not errorlevel 1 exit /b 0
+
 set "PHP_EXE="
 if exist "%~dp0.runtime\php.exe" set "PHP_EXE=%~dp0.runtime\php.exe"
 if not defined PHP_EXE for /f "delims=" %%I in ('where.exe php.exe 2^>nul') do if not defined PHP_EXE set "PHP_EXE=%%I"
