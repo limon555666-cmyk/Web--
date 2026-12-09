@@ -1,0 +1,160 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/db.php';
+
+date_default_timezone_set('Europe/Moscow');
+ini_set('session.use_strict_mode', '1');
+session_name('TUDASUDA');
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure' => getenv('APP_HTTPS') === '1' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+]);
+session_start();
+header('Content-Type: text/html; charset=UTF-8');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
+header('Cache-Control: no-store');
+
+const CATEGORIES = ['nature' => 'Природа', 'city' => 'Города', 'coast' => 'У моря', 'active' => 'Активный отдых'];
+const ZONES = ['ru' => 'По России', 'abroad' => 'За рубеж'];
+const STATUSES = ['new' => 'Новая', 'confirmed' => 'Подтверждена', 'completed' => 'Завершена', 'cancelled' => 'Отменена'];
+const ROLES = ['tourist' => 'Турист', 'manager' => 'Менеджер', 'admin' => 'Администратор'];
+const TOUR_IMAGES = ['altai.webp','petersburg.webp','kazan.webp','baikal.webp','karelia.webp','caucasus.webp','istanbul.webp','georgia.webp','kotor.webp'];
+
+final class Validation extends RuntimeException {}
+
+function e(mixed $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function input(string $name, bool $post = false): string
+{
+    $value = ($post ? $_POST : $_GET)[$name] ?? '';
+    return is_string($value) ? trim($value) : '';
+}
+
+function secret_input(string $name): string
+{
+    return is_string($_POST[$name] ?? null) ? $_POST[$name] : '';
+}
+
+function url(string $page = 'home', array $params = []): string
+{
+    return 'index.php' . ($page === 'home' && !$params ? '' : '?' . http_build_query(['page' => $page] + $params));
+}
+
+function redirect(string $page, array $params = []): never
+{
+    header('Location: ' . url($page, $params), true, 303);
+    exit;
+}
+
+function flash(string $message, string $kind = 'success'): void
+{
+    $_SESSION['notice'] = [$message, $kind];
+}
+
+function take_flash(): ?array
+{
+    $notice = $_SESSION['notice'] ?? null;
+    unset($_SESSION['notice']);
+    return $notice;
+}
+
+function token(): string
+{
+    $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+    return $_SESSION['csrf'];
+}
+
+function csrf(): void
+{
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals(token(), input('csrf', true))) {
+        http_response_code(403);
+        exit('Откройте страницу заново и повторите действие.');
+    }
+}
+
+function user(): ?array
+{
+    static $result = false;
+    if ($result === false) {
+        $result = isset($_SESSION['uid'])
+            ? one('SELECT id,name,email,role FROM users WHERE id=? AND active=1', [$_SESSION['uid']])
+            : null;
+    }
+    return $result;
+}
+
+function require_role(string ...$roles): array
+{
+    $current = user();
+    if ($current === null) {
+        flash('Войдите, чтобы продолжить.', 'error');
+        redirect('login');
+    }
+    if (!in_array($current['role'], $roles, true)) {
+        http_response_code(403);
+        exit('У вашей учётной записи нет доступа к этому разделу.');
+    }
+    return $current;
+}
+
+function sign_in(int $id): void
+{
+    session_regenerate_id(true);
+    $_SESSION = ['uid' => $id];
+}
+
+function text_field(string $key, int $min, int $max, string $label): string
+{
+    $value = input($key, true);
+    if (!preg_match('/\A.{' . $min . ',' . $max . '}\z/su', $value)) {
+        throw new Validation($label . ' — допустимо от ' . $min . ' до ' . $max . ' символов.');
+    }
+    return $value;
+}
+
+function number_field(string $key, int $min, int $max, string $label): int
+{
+    $value = filter_var(input($key, true), FILTER_VALIDATE_INT, ['options' => ['min_range' => $min, 'max_range' => $max]]);
+    if ($value === false) {
+        throw new Validation($label . ' — укажите целое число от ' . $min . ' до ' . $max . '.');
+    }
+    return $value;
+}
+
+function choice(string $key, array $choices): string
+{
+    $value = input($key, true);
+    if (!in_array($value, $choices, true)) {
+        throw new Validation('Выберите значение из списка.');
+    }
+    return $value;
+}
+
+function valid_date(string $value): bool
+{
+    $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+    return $date !== false && $date->format('Y-m-d') === $value;
+}
+
+function rub(mixed $price): string
+{
+    return number_format((int) $price, 0, ',', ' ') . ' ₽';
+}
+
+function date_label(string $value): string
+{
+    return (new DateTimeImmutable($value))->format('d.m.Y');
+}
+
+function remaining(int $departure): int
+{
+    $row = one("SELECT COALESCE(SUM(people),0) AS reserved FROM bookings WHERE departure_id=? AND status <> 'cancelled'",
+        [$departure]);
+    return (int) $row['reserved'];
+}

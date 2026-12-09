@@ -1,0 +1,149 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__) . '/app/site.php';
+
+csrf();
+$action = input('action', true);
+$back = 'home';
+$parameters = [];
+try {
+    switch ($action) {
+        case 'register':
+        case 'login':
+            $back = $action;
+            $email = strtolower(text_field('email', 3, 190, 'Электронная почта'));
+            $password = secret_input('password');
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8 || strlen($password) > 72
+                || str_contains($password, "\0")) {
+                throw new Validation('Проверьте почту и пароль. Длина пароля — от 8 до 72 байт.');
+            }
+            if ($action === 'register') {
+                $name = text_field('name', 2, 80, 'Имя');
+                if ($password !== secret_input('confirmation')) {
+                    throw new Validation('Пароли не совпадают.');
+                }
+                try {
+                    run("INSERT INTO users (name,email,password_hash) VALUES (?,?,?)",
+                        [$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
+                } catch (PDOException $exception) {
+                    if ($exception->getCode() === '23000') {
+                        throw new Validation('Этот адрес уже использован для регистрации.');
+                    }
+                    throw $exception;
+                }
+                sign_in((int) db()->lastInsertId());
+                flash('Аккаунт создан.');
+                redirect('account');
+            }
+            $account = one('SELECT id,password_hash,role,active FROM users WHERE email=?', [$email]);
+            if (!$account || !$account['active'] || !password_verify($password, $account['password_hash'])) {
+                throw new Validation('Проверьте адрес и пароль.');
+            }
+            sign_in((int) $account['id']);
+            redirect($account['role'] === 'tourist' ? 'account' : 'staff');
+
+        case 'logout':
+            $_SESSION = [];
+            session_regenerate_id(true);
+            redirect('home');
+
+        case 'favorite':
+            $current = require_role('tourist');
+            $id = number_field('tour_id', 1, PHP_INT_MAX, 'Тур');
+            $slug = input('slug', true);
+            $back = $slug && preg_match('/\A[a-z0-9-]+\z/', $slug) ? 'tour' : 'account';
+            $parameters = $back === 'tour' ? ['id' => $slug] : ['tab' => 'favorites'];
+            if (input('remove', true) === '1') {
+                run('DELETE FROM favorites WHERE user_id=? AND tour_id=?', [$current['id'], $id]);
+                flash('Тур убран из избранного.');
+            } else {
+                run('INSERT INTO favorites (user_id,tour_id) SELECT ?,id FROM tours WHERE id=? AND is_published=1
+                    ON DUPLICATE KEY UPDATE tour_id=favorites.tour_id', [$current['id'], $id]);
+                flash('Тур добавлен в избранное.');
+            }
+            redirect($back, $parameters);
+
+        case 'book':
+            $current = require_role('tourist');
+            $back = 'tour';
+            $parameters = ['id' => input('slug', true)];
+            $departure = number_field('departure', 1, PHP_INT_MAX, 'Дата выезда');
+            $people = number_field('people', 1, 10, 'Количество туристов');
+            $name = text_field('name', 2, 80, 'Имя');
+            $email = text_field('email', 3, 190, 'Электронная почта');
+            $note = text_field('note', 0, 500, 'Комментарий');
+            $nonce = input('request_token', true);
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/\A[a-f0-9]{32}\z/', $nonce)) {
+                throw new Validation('Проверьте электронную почту и обновите форму.');
+            }
+            $created = atomic(function () use ($current, $departure, $people, $name, $email, $note, $nonce): bool {
+                $date = one('SELECT x.capacity,x.starts_on,x.is_open,t.price,t.is_published FROM departures x
+                    JOIN tours t ON t.id=x.tour_id WHERE x.id=? FOR UPDATE', [$departure]);
+                if (one('SELECT id FROM bookings WHERE user_id=? AND request_token=?', [$current['id'], $nonce])) {
+                    return false;
+                }
+                if (!$date || !$date['is_open'] || !$date['is_published'] || $date['starts_on'] < date('Y-m-d')) {
+                    throw new Validation('Эта дата сейчас недоступна.');
+                }
+                if ($date['capacity'] - remaining($departure) < $people) {
+                    throw new Validation('На выбранную дату осталось меньше мест. Выберите другую дату.');
+                }
+                run('INSERT INTO bookings (user_id,departure_id,people,price_per_person,contact_name,contact_email,note,request_token)
+                    VALUES (?,?,?,?,?,?,?,?)', [$current['id'],$departure,$people,$date['price'],$name,$email,$note,$nonce]);
+                return true;
+            });
+            flash($created ? 'Заявка отправлена. Ответ менеджера появится в кабинете.' : 'Эта заявка уже была отправлена.');
+            redirect('account');
+
+        case 'pay':
+        case 'cancel':
+            $current = require_role('tourist');
+            $back = 'account';
+            $id = number_field('id', 1, PHP_INT_MAX, 'Заявка');
+            if ($action === 'pay') {
+                $method = choice('method', ['card','sbp']);
+                $changed = run("UPDATE bookings SET demo_method=?,demo_paid_at=NOW() WHERE id=? AND user_id=?
+                    AND status='confirmed' AND demo_paid_at IS NULL", [$method,$id,$current['id']])->rowCount();
+                if (!$changed) {
+                    throw new Validation('Демонстрационная оплата для этой заявки недоступна.');
+                }
+                flash('Демонстрационная оплата отмечена. Списание не выполнялось.');
+            } else {
+                $changed = run("UPDATE bookings SET status='cancelled' WHERE id=? AND user_id=?
+                    AND status IN ('new','confirmed') AND demo_paid_at IS NULL", [$id,$current['id']])->rowCount();
+                if (!$changed) {
+                    throw new Validation('Эту заявку может изменить только менеджер.');
+                }
+                flash('Заявка отменена.');
+            }
+            redirect('account');
+
+        case 'booking_status':
+        case 'destination':
+        case 'tour_save':
+        case 'departure':
+        case 'staff_user':
+            $current = require_role('manager', 'admin');
+            $tab = match ($action) {
+                'destination','tour_save' => 'catalog', 'departure' => 'departures',
+                'staff_user' => 'users', default => 'bookings',
+            };
+            $back = 'staff';
+            $parameters = ['tab' => $tab];
+            require dirname(__DIR__) . '/app/staff-actions.php';
+            staff_change($action, $current);
+            flash('Изменения сохранены.');
+            redirect('staff', $parameters);
+
+        default:
+            http_response_code(404);
+            exit('Действие не найдено.');
+    }
+} catch (Validation $exception) {
+    flash($exception->getMessage(), 'error');
+    redirect($back, $parameters);
+} catch (Throwable $exception) {
+    error_log($exception->getMessage());
+    flash('Действие временно недоступно. Попробуйте ещё раз.', 'error');
+    redirect($back, $parameters);
+}
