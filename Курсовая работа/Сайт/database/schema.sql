@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     role ENUM('tourist','manager','admin') NOT NULL DEFAULT 'tourist',
     active BOOLEAN NOT NULL DEFAULT TRUE,
+    auth_version INT UNSIGNED NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -28,6 +29,7 @@ CREATE TABLE IF NOT EXISTS tours (
     itinerary TEXT NOT NULL,
     includes_text VARCHAR(350) NOT NULL,
     is_published BOOLEAN NOT NULL DEFAULT TRUE,
+    is_archived BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (destination_id) REFERENCES destinations(id),
     CHECK (days BETWEEN 1 AND 60),
     CHECK (price > 0),

@@ -32,24 +32,60 @@ function staff_change(string $action, array $current): void
 
         case 'tour_save':
             $id = number_field('id',0,PHP_INT_MAX,'Тур');
+            $destinationId = number_field('destination',1,PHP_INT_MAX,'Направление');
+            $destination = one('SELECT name FROM destinations WHERE id=?', [$destinationId]);
+            if (!$destination) throw new Validation('Выберите существующее направление.');
+            $image = input('image', true);
+            if ($image === '') {
+                $image = array_search($destination['name'], TOUR_IMAGES, true) ?: 'hero.webp';
+            } elseif (!isset(TOUR_IMAGES[$image])) {
+                throw new Validation('Выберите фотографию из списка.');
+            }
             $fields = [
-                number_field('destination',1,PHP_INT_MAX,'Направление'),
+                $destinationId,
                 text_field('title',3,120,'Название'),
                 choice('kind',array_keys(CATEGORIES)),
                 number_field('days',1,60,'Длительность'),
                 number_field('price',1,20000000,'Цена'),
-                choice('image',TOUR_IMAGES),
-                text_field('summary',12,300,'Описание'),
-                text_field('itinerary',12,4000,'Программа'),
-                text_field('includes',5,350,'Что включено'),
+                $image,
+                text_field('summary',0,300,'Описание'),
+                text_field('itinerary',0,4000,'Программа'),
+                text_field('includes',0,350,'Что включено'),
                 (int) (input('published', true) === '1'),
             ];
             if ($id) {
-                run('UPDATE tours SET destination_id=?,title=?,category=?,days=?,price=?,image=?,summary=?,itinerary=?,
-                    includes_text=?,is_published=? WHERE id=?', [...$fields,$id]);
+                atomic(function () use ($id, $fields): void {
+                    if (!one('SELECT id FROM tours WHERE id=? AND is_archived=0 FOR UPDATE', [$id])) {
+                        throw new Validation('Этот тур уже удалён или не существует.');
+                    }
+                    run('UPDATE tours SET destination_id=?,title=?,category=?,days=?,price=?,image=?,summary=?,itinerary=?,
+                        includes_text=?,is_published=? WHERE id=?', [...$fields,$id]);
+                });
             } else {
-                run('INSERT INTO tours (destination_id,title,category,days,price,image,summary,itinerary,includes_text,is_published,slug)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?)', [...$fields,'tour-' . bin2hex(random_bytes(5))]);
+                $firstDate = input('first_date', true);
+                if ($firstDate !== '' && (!valid_date($firstDate) || $firstDate < date('Y-m-d'))) {
+                    throw new Validation('Укажите будущую дату первого выезда.');
+                }
+                $capacity = $firstDate !== '' ? number_field('first_capacity',1,200,'Количество мест') : 0;
+                atomic(function () use ($fields, $firstDate, $capacity): void {
+                    run('INSERT INTO tours (destination_id,title,category,days,price,image,summary,itinerary,includes_text,is_published,slug)
+                        VALUES (?,?,?,?,?,?,?,?,?,?,?)', [...$fields,'tour-' . bin2hex(random_bytes(5))]);
+                    if ($firstDate !== '') {
+                        run('INSERT INTO departures (tour_id,starts_on,capacity) VALUES (?,?,?)',
+                            [(int) db()->lastInsertId(),$firstDate,$capacity]);
+                    }
+                });
+            }
+            break;
+
+        case 'tour_delete':
+            if ($current['role'] !== 'admin') {
+                http_response_code(403);
+                exit('Удаление туров доступно только администратору.');
+            }
+            $id = number_field('id',1,PHP_INT_MAX,'Тур');
+            if (!run('UPDATE tours SET is_archived=1,is_published=0 WHERE id=? AND is_archived=0', [$id])->rowCount()) {
+                throw new Validation('Тур уже удалён или не существует.');
             }
             break;
 
@@ -65,6 +101,9 @@ function staff_change(string $action, array $current): void
             try {
                 atomic(function () use ($id,$tour,$capacity,$date,$open): void {
                     if (!$id) {
+                        if (!one('SELECT id FROM tours WHERE id=? AND is_archived=0 FOR UPDATE', [$tour])) {
+                            throw new Validation('Для удалённого тура нельзя добавить выезд.');
+                        }
                         run('INSERT INTO departures (tour_id,starts_on,capacity,is_open) VALUES (?,?,?,?)', [$tour,$date,$capacity,$open]);
                         return;
                     }

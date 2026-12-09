@@ -12,6 +12,7 @@ function open_page(string $title, string $page, ?array $current): void
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Туда Сюда — учебный сайт турагентства из Воронежа. Туры по России и за рубеж.">
     <title><?= e($title) ?> · Туда Сюда</title>
+    <link rel="icon" href="assets/images/tuda-mark.webp" type="image/webp">
     <link rel="stylesheet" href="assets/site.css">
     <script defer src="assets/site.js"></script>
 </head>
@@ -19,17 +20,26 @@ function open_page(string $title, string $page, ?array $current): void
 <a href="#main" class="skip">Перейти к содержанию</a>
 <header class="masthead">
     <div class="wrap nav-row">
-        <a class="brand" href="<?= e(url()) ?>"><span aria-hidden="true">↗</span> Туда Сюда</a>
+        <?php brand(); ?>
         <nav class="main-nav" aria-label="Основная навигация">
-            <?php foreach (['catalog' => 'Каталог', 'help' => 'Как забронировать'] as $name => $label): ?>
-                <a href="<?= e(url($name)) ?>" <?= $page === $name ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
+            <?php
+            $zone = input('zone');
+            $menu = [['home','Главная',[]], ['catalog','Каталог',[]], ['catalog','По России',['zone'=>'ru']],
+                ['catalog','За рубеж',['zone'=>'abroad']], ['calendar','Календарь',[]], ['help','Как забронировать',[]]];
+            foreach ($menu as [$name,$label,$params]):
+                $active = $page === $name && ($name !== 'catalog' || $zone === ($params['zone'] ?? ''));
+            ?>
+                <a href="<?= e(url($name,$params)) ?>" <?= $active ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
             <?php endforeach; ?>
         </nav>
-        <?php if ($current): ?>
-            <a class="button outline compact" href="<?= e(url($current['role'] === 'tourist' ? 'account' : 'staff')) ?>">Личный кабинет</a>
-        <?php else: ?>
-            <a class="button outline compact" href="<?= e(url('login')) ?>">Войти <span aria-hidden="true">↗</span></a>
-        <?php endif; ?>
+        <div class="nav-actions">
+            <?php if ($current): ?>
+                <a class="button outline compact" href="<?= e(url($current['role'] === 'tourist' ? 'account' : 'staff')) ?>">Личный кабинет</a>
+                <?php logout_form(); ?>
+            <?php else: ?>
+                <a class="button outline compact" href="<?= e(url('login')) ?>">Войти <span aria-hidden="true">↗</span></a>
+            <?php endif; ?>
+        </div>
     </div>
 </header>
 <main id="main" tabindex="-1">
@@ -45,9 +55,9 @@ function close_page(): void
 </main>
 <footer class="footer">
     <div class="wrap footer-row">
-        <a class="brand" href="<?= e(url()) ?>"><span aria-hidden="true">↗</span> Туда Сюда</a>
+        <?php brand(); ?>
         <p>Воронеж · Учебный проект. Туры и цены демонстрационные.</p>
-        <a href="<?= e(url('help')) ?>">Справка</a>
+        <nav class="actions" aria-label="Сведения о сайте"><a href="<?= e(url('photos')) ?>">Фотографии</a><a href="<?= e(url('help')) ?>">Справка</a></nav>
     </div>
 </footer>
 </body>
@@ -60,9 +70,17 @@ function hidden_action(string $action): void
     ?><input type="hidden" name="csrf" value="<?= e(token()) ?>"><input type="hidden" name="action" value="<?= e($action) ?>"><?php
 }
 
+function brand(): void
+{
+    ?><a class="brand" href="<?= e(url()) ?>" aria-label="Туда Сюда — на главную">
+        <img src="assets/images/tuda-mark.webp" alt="" width="45" height="45">
+        <span class="brand-name" aria-hidden="true">Туда<br>Сюда</span>
+    </a><?php
+}
+
 function logout_form(): void
 {
-    ?><form action="action.php" method="post"><?php hidden_action('logout'); ?><button class="button outline" type="submit">Выйти</button></form><?php
+    ?><form action="action.php" method="post"><?php hidden_action('logout'); ?><button class="button compact sign-out" type="submit">Выйти</button></form><?php
 }
 
 function tour_cards(array $tours): void
@@ -76,7 +94,7 @@ function tour_cards(array $tours): void
     <?php foreach ($tours as $tour): ?>
         <article class="tour-card">
             <a class="card-photo" href="<?= e(url('tour', ['id' => $tour['slug']])) ?>" aria-label="<?= e($tour['title']) ?>">
-                <img src="assets/images/<?= e($tour['image']) ?>" alt="" width="420" height="280" loading="lazy">
+                <img src="assets/images/<?= e(cover_photo($tour['image'])) ?>" alt="" width="420" height="280" loading="lazy">
                 <span><?= e($tour['destination']) ?></span>
             </a>
             <div class="card-copy">
@@ -100,5 +118,5 @@ function choices(array $values, string $selected): void
 
 function page_heading(string $title, string $caption = ''): void
 {
-    ?><header class="page-heading"><h1><?= e($title) ?></h1><?php if ($caption !== ''): ?><p><?= e($caption) ?></p><?php endif; ?></header><?php
+    ?><header class="page-heading"><h1 class="reveal-text"><?= e($title) ?></h1><?php if ($caption !== ''): ?><p><?= e($caption) ?></p><?php endif; ?></header><?php
 }

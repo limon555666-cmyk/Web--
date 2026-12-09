@@ -12,8 +12,16 @@ try {
             db()->exec($statement);
         }
     }
+    if (!one("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
+        AND TABLE_NAME='tours' AND COLUMN_NAME='is_archived'")) {
+        db()->exec('ALTER TABLE tours ADD COLUMN is_archived BOOLEAN NOT NULL DEFAULT FALSE');
+    }
+    if (!one("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
+        AND TABLE_NAME='users' AND COLUMN_NAME='auth_version'")) {
+        db()->exec('ALTER TABLE users ADD COLUMN auth_version INT UNSIGNED NOT NULL DEFAULT 0');
+    }
     atomic(function (): void {
-        foreach (require __DIR__ . '/tours.php' as $row) {
+        foreach (array_merge(require __DIR__ . '/tours.php', require __DIR__ . '/seasonal-tours.php') as $row) {
             [$destination, $country, $zone, $slug, $title, $category, $days, $price, $image, $summary, $itinerary, $includes] = $row;
             run('INSERT INTO destinations (name,country,zone) VALUES (?,?,?) ON DUPLICATE KEY UPDATE id=id',
                 [$destination, $country, $zone]);
@@ -23,9 +31,19 @@ try {
                 [$destinationId,$slug,$title,$category,$days,$price,$image,$summary,$itinerary,$includes]);
             $tour = one('SELECT id FROM tours WHERE slug=?', [$slug]);
             if (one('SELECT id FROM departures WHERE tour_id=? LIMIT 1', [$tour['id']]) === null) {
-                foreach ([18, 35, 57] as $offset) {
-                    $date = (new DateTimeImmutable('today', new DateTimeZone('Europe/Moscow')))
-                        ->modify('+' . ($offset + (int) $tour['id']) . ' days')->format('Y-m-d');
+                $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Moscow'));
+                $dates = [];
+                if (isset($row[12])) {
+                    foreach ($row[12] as $monthDay) {
+                        $date = new DateTimeImmutable($today->format('Y') . '-' . $monthDay, $today->getTimezone());
+                        $dates[] = ($date < $today ? $date->modify('+1 year') : $date)->format('Y-m-d');
+                    }
+                } else {
+                    foreach ([18, 35, 57] as $offset) {
+                        $dates[] = $today->modify('+' . ($offset + (int) $tour['id']) . ' days')->format('Y-m-d');
+                    }
+                }
+                foreach ($dates as $date) {
                     run('INSERT INTO departures (tour_id,starts_on,capacity) VALUES (?,?,?)', [$tour['id'], $date, 12]);
                 }
             }

@@ -21,7 +21,21 @@ const CATEGORIES = ['nature' => 'Природа', 'city' => 'Города', 'coa
 const ZONES = ['ru' => 'По России', 'abroad' => 'За рубеж'];
 const STATUSES = ['new' => 'Новая', 'confirmed' => 'Подтверждена', 'completed' => 'Завершена', 'cancelled' => 'Отменена'];
 const ROLES = ['tourist' => 'Турист', 'manager' => 'Менеджер', 'admin' => 'Администратор'];
-const TOUR_IMAGES = ['altai.webp','petersburg.webp','kazan.webp','baikal.webp','karelia.webp','caucasus.webp','istanbul.webp','georgia.webp','kotor.webp'];
+const TOUR_IMAGES = [
+    'altai.webp'=>'Алтай', 'petersburg.webp'=>'Санкт-Петербург', 'kazan.webp'=>'Казань',
+    'baikal.webp'=>'Байкал', 'karelia.webp'=>'Карелия', 'caucasus.webp'=>'Кавказ',
+    'istanbul.webp'=>'Стамбул', 'georgia.webp'=>'Грузия', 'kotor.webp'=>'Котор',
+    'moscow.webp'=>'Москва', 'suzdal.webp'=>'Суздаль', 'kaliningrad.webp'=>'Калининградская область',
+    'sochi.webp'=>'Сочи', 'dagestan.webp'=>'Дагестан', 'murmansk.webp'=>'Мурманская область',
+    'kamchatka.webp'=>'Камчатка', 'karachay.webp'=>'Карачаево-Черкесия', 'armenia.webp'=>'Ереван и Севан',
+    'uzbekistan.webp'=>'Самарканд', 'thailand.webp'=>'Краби', 'uae.webp'=>'Дубай', 'belarus.webp'=>'Минск',
+    'hero.webp'=>'Пейзаж — обложка без привязки к месту',
+];
+const SEASONS = [
+    'winter'=>['Зима', [12, 1, 2]], 'spring'=>['Весна', [3, 4, 5]],
+    'summer'=>['Лето', [6, 7, 8]], 'autumn'=>['Осень', [9, 10, 11]],
+];
+const MONTHS = [1=>'Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 
 final class Validation extends RuntimeException {}
 
@@ -83,8 +97,11 @@ function user(): ?array
     static $result = false;
     if ($result === false) {
         $result = isset($_SESSION['uid'])
-            ? one('SELECT id,name,email,role FROM users WHERE id=? AND active=1', [$_SESSION['uid']])
+            ? one('SELECT id,name,email,role,auth_version,created_at FROM users WHERE id=? AND active=1', [$_SESSION['uid']])
             : null;
+        if ($result && (int) $result['auth_version'] !== ($_SESSION['auth_version'] ?? 0)) {
+            $result = null;
+        }
     }
     return $result;
 }
@@ -103,10 +120,45 @@ function require_role(string ...$roles): array
     return $current;
 }
 
-function sign_in(int $id): void
+function sign_in(int $id, int $authVersion = 0): void
 {
     session_regenerate_id(true);
-    $_SESSION = ['uid' => $id];
+    $_SESSION = ['uid' => $id, 'auth_version' => $authVersion];
+}
+
+function greeting(string $name = ''): string
+{
+    $hour = (int) date('G');
+    $salutation = $hour < 6 ? 'Доброй ночи' : ($hour < 12 ? 'Доброе утро' : ($hour < 18 ? 'Добрый день' : 'Добрый вечер'));
+    return $salutation . ($name === '' ? '!' : ', ' . $name . '!');
+}
+
+function season_for(string $date): string
+{
+    $month = (int) substr($date, 5, 2);
+    foreach (SEASONS as $key => [, $months]) {
+        if (in_array($month, $months, true)) return $key;
+    }
+    return '';
+}
+
+function photo_library(): array
+{
+    static $index;
+    $file = __DIR__ . '/photos.json';
+    $index ??= is_file($file) ? (json_decode((string) file_get_contents($file), true) ?? []) : [];
+    return $index;
+}
+
+function tour_photos(string $image): array
+{
+    return photo_library()[$image] ?? [];
+}
+
+function cover_photo(string $image): string
+{
+    if ($photos = tour_photos($image)) return $photos[0]['file'];
+    return isset(TOUR_IMAGES[$image]) && is_file(dirname(__DIR__) . '/public/assets/images/' . $image) ? $image : 'hero.webp';
 }
 
 function text_field(string $key, int $min, int $max, string $label): string
@@ -138,6 +190,7 @@ function choice(string $key, array $choices): string
 
 function valid_date(string $value): bool
 {
+    if (!preg_match('/\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z/', $value)) return false;
     $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
     return $date !== false && $date->format('Y-m-d') === $value;
 }

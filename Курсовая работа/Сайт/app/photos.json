@@ -1,0 +1,606 @@
+{
+  "kotor.webp": [
+    {
+      "file": "kotor-real-2.webp",
+      "label": "Котор",
+      "author": "User:Ggia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg"
+    },
+    {
+      "file": "kotor-real-1.webp",
+      "label": "Которская бухта",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kotor_aerial_1.jpg"
+    },
+    {
+      "file": "kotor-real-3.webp",
+      "label": "Пераст",
+      "author": "FrDr",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Perast_100.jpg"
+    },
+    {
+      "file": "kotor-view-1.webp",
+      "label": "Которская бухта"
+    },
+    {
+      "file": "kotor-view-2.webp",
+      "label": "Набережная Пераста"
+    }
+  ],
+  "baikal.webp": [
+    {
+      "file": "baikal-real-1.webp",
+      "label": "Остров Ольхон",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Baikal,_Cape_Burhan,_Olkhon_Island,_Lake_Baikal,_Russia.jpg"
+    },
+    {
+      "file": "baikal-real-3.webp",
+      "label": "Скала Шаманка",
+      "author": "Sergei Ivanovich Borisov",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:SB_-_Altay_shaman_with_drum.jpg"
+    },
+    {
+      "file": "baikal-view-1.webp",
+      "label": "Скала Шаманка"
+    },
+    {
+      "file": "baikal-view-2.webp",
+      "label": "Мыс Хобой"
+    }
+  ],
+  "karelia.webp": [
+    {
+      "file": "karelia-real-3.webp",
+      "label": "Сортавала",
+      "author": "SadPetzl",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DJI_Sortavala_3.jpg"
+    },
+    {
+      "file": "karelia-real-1.webp",
+      "label": "Рускеала",
+      "author": "Юрий Денисов",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruskeala6.jpg"
+    },
+    {
+      "file": "karelia-real-2.webp",
+      "label": "Ладожское озеро",
+      "author": "Yoneh at Finnish Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sortavalan_saaristoa.jpg"
+    },
+    {
+      "file": "karelia-view-1.webp",
+      "label": "Мраморный каньон Рускеалы"
+    },
+    {
+      "file": "karelia-view-2.webp",
+      "label": "Ладожские шхеры"
+    }
+  ],
+  "georgia.webp": [
+    {
+      "file": "georgia-real-2.webp",
+      "label": "Гергетская церковь",
+      "author": "This Photo was taken by Supanut Arunoprayote . Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่า",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church_09.23.jpg"
+    },
+    {
+      "file": "georgia-real-1.webp",
+      "label": "Старый Тбилиси",
+      "author": "Ivan Aivazovsky",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Tiflis_from_Seid-Abaz,_Ivan_Aivazovsky.jpg"
+    },
+    {
+      "file": "georgia-real-3.webp",
+      "label": "Казбек",
+      "author": "Аліна Семенець",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%B0_%D0%9A%D0%B0%D0%B7%D0%B1%D0%B5%D0%BA,_%D0%93%D1%80%D1%83%D0%B7%D0%B8%D1%8F.jpg"
+    },
+    {
+      "file": "georgia-view-1.webp",
+      "label": "Балконы Тбилиси"
+    },
+    {
+      "file": "georgia-view-2.webp",
+      "label": "Церковь Гергети"
+    }
+  ],
+  "altai.webp": [
+    {
+      "file": "altai-real-3.webp",
+      "label": "Горно-Алтайск",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gorno-Altaysk_Center_0665.jpg"
+    },
+    {
+      "file": "altai-real-2.webp",
+      "label": "Долина Катуни",
+      "author": "Malupasic",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%82%D1%83%D0%BD%D1%8C_%D0%B2_%D0%BD%D0%B8%D0%B6%D0%BD%D0%B5%D0%BC_%D1%82%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B8.jpg"
+    },
+    {
+      "file": "altai-view-1.webp",
+      "label": "Кызыл-Чин"
+    },
+    {
+      "file": "altai-view-2.webp",
+      "label": "Гейзерное озеро"
+    }
+  ],
+  "istanbul.webp": [
+    {
+      "file": "istanbul-real-3.webp",
+      "label": "Мечеть Султанахмет",
+      "author": "Pedro Szekely from Los Angeles, USA",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_(34223582516)_(cropped).jpg"
+    },
+    {
+      "file": "istanbul-view-1.webp",
+      "label": "Галатская башня"
+    },
+    {
+      "file": "istanbul-view-2.webp",
+      "label": "Паром на Босфоре"
+    }
+  ],
+  "moscow.webp": [
+    {
+      "file": "moscow-real-1.webp",
+      "label": "Красная площадь",
+      "author": "mos.ru",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kremlin_and_Red_Square.1.jpg"
+    },
+    {
+      "file": "moscow-real-3.webp",
+      "label": "Парк Зарядье",
+      "author": "mos.ru",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zaryadye25.jpg"
+    },
+    {
+      "file": "moscow-real-2.webp",
+      "label": "ВДНХ",
+      "author": "Ignat pavlov111",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B2%D1%85%D0%BE%D0%B4%D0%B0_%D0%92%D0%94%D0%9D%D0%A5,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0.jpg"
+    },
+    {
+      "file": "moscow-view-1.webp",
+      "label": "Красная площадь"
+    },
+    {
+      "file": "moscow-view-2.webp",
+      "label": "Вид от Зарядья"
+    }
+  ],
+  "caucasus.webp": [
+    {
+      "file": "caucasus-real-1.webp",
+      "label": "Эльбрус",
+      "author": "Aleksandr Markin",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Elbrus_(cropped).jpg"
+    },
+    {
+      "file": "caucasus-real-3.webp",
+      "label": "Долина Баксана",
+      "author": "Andrewshevts",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%89%D0%B5%D0%BB%D1%8C%D0%B5_%D1%80%D0%B5%D0%BA%D0%B8_%D0%91%D0%B0%D0%BA%D1%81%D0%B0%D0%BD,_%D0%9F%D1%80%D0%B8%D1%8D%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81%D1%8C%D0%B5.jpg"
+    },
+    {
+      "file": "caucasus-view-1.webp",
+      "label": "Эльбрус"
+    },
+    {
+      "file": "caucasus-view-2.webp",
+      "label": "Горные тропы Терскола"
+    }
+  ],
+  "petersburg.webp": [
+    {
+      "file": "petersburg-real-3.webp",
+      "label": "Петергоф",
+      "author": "Ninara from Helsinki, Finland",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peterhof_Palace,_Saint_Petersburg,_Russia_(44408938295).jpg"
+    },
+    {
+      "file": "petersburg-real-1.webp",
+      "label": "Петропавловская крепость",
+      "author": "Godot13",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Peter_and_Paul_Fortress_02.jpg"
+    },
+    {
+      "file": "petersburg-real-2.webp",
+      "label": "Дворцовая площадь",
+      "author": "Godot13",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Winter_Palace.jpg"
+    },
+    {
+      "file": "petersburg-view-1.webp",
+      "label": "Дворцовая площадь"
+    },
+    {
+      "file": "petersburg-view-2.webp",
+      "label": "Набережная Мойки"
+    }
+  ],
+  "kazan.webp": [
+    {
+      "file": "kazan-real-1.webp",
+      "label": "Казанский кремль",
+      "author": "Fendes",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C._%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D1%81_%D0%BA%D0%BE%D0%BB%D0%B5%D1%81%D0%B0_%D0%BE%D0%B1%D0%BE%D0%B7%D1%80%D0%B5%D0%BD%D0%B8%D1%8F.jpg"
+    },
+    {
+      "file": "kazan-view-1.webp",
+      "label": "Мечеть Кул-Шариф"
+    },
+    {
+      "file": "kazan-view-2.webp",
+      "label": "Старо-Татарская слобода"
+    }
+  ],
+  "kamchatka.webp": [
+    {
+      "file": "kamchatka-real-1.webp",
+      "label": "Вулкан Авачинская сопка",
+      "author": "kuhnmi",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Avachinsky_Volcano_(23682444539).jpg"
+    },
+    {
+      "file": "kamchatka-real-2.webp",
+      "label": "Авачинская бухта",
+      "author": "Vfp15",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Petropavlovsk-Kamchatsky_with_Koryaksky_Volcano_in_background.jpg"
+    },
+    {
+      "file": "kamchatka-real-3.webp",
+      "label": "Петропавловск-Камчатский",
+      "author": "Егор Никитин",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B8_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0.JPG"
+    },
+    {
+      "file": "kamchatka-view-1.webp",
+      "label": "Авачинская бухта"
+    },
+    {
+      "file": "kamchatka-view-2.webp",
+      "label": "Авачинский вулкан"
+    }
+  ],
+  "armenia.webp": [
+    {
+      "file": "armenia-real-1.webp",
+      "label": "Ереван",
+      "author": "Textfabrikant",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cascade,_Yerevan,_July_2023_17_27_24_039000.jpeg"
+    },
+    {
+      "file": "armenia-real-2.webp",
+      "label": "Гарни",
+      "author": "Yerevantsi",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Garni_temple_2021_drone.jpg"
+    },
+    {
+      "file": "armenia-view-1.webp",
+      "label": "Каскад в Ереване"
+    },
+    {
+      "file": "armenia-view-2.webp",
+      "label": "Храм Гарни"
+    }
+  ],
+  "sochi.webp": [
+    {
+      "file": "sochi-real-2.webp",
+      "label": "Сочинский дендрарий",
+      "author": "",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Dendrarium_Sochi_Mauritanian_arbour.jpg"
+    },
+    {
+      "file": "sochi-real-1.webp",
+      "label": "Морской порт Сочи",
+      "author": "Trace",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sochi_harbour.jpg"
+    },
+    {
+      "file": "sochi-view-1.webp",
+      "label": "Морской вокзал"
+    },
+    {
+      "file": "sochi-view-2.webp",
+      "label": "Сочинский дендрарий"
+    }
+  ],
+  "dagestan.webp": [
+    {
+      "file": "dagestan-real-3.webp",
+      "label": "Дербент",
+      "author": "Шамиль Магомедов",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Derbent_city._Dagestan.jpg"
+    },
+    {
+      "file": "dagestan-real-1.webp",
+      "label": "Сулакский каньон",
+      "author": "Sobolev Alexander",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%BB%D0%B0%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D1%8C%D0%BE%D0%BD.jpg"
+    },
+    {
+      "file": "dagestan-view-1.webp",
+      "label": "Сулакский каньон"
+    },
+    {
+      "file": "dagestan-view-2.webp",
+      "label": "Крепость Дербента"
+    }
+  ],
+  "kaliningrad.webp": [
+    {
+      "file": "kaliningrad-real-2.webp",
+      "label": "Дюны Куршской косы",
+      "author": "Hugo.arg ( talk )",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG"
+    },
+    {
+      "file": "kaliningrad-real-3.webp",
+      "label": "Зеленоградск",
+      "author": "Alexander Grebenkov",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zelenogradsk_-_View_from_ferris_wheel,_towards_city_center_5.jpg"
+    },
+    {
+      "file": "kaliningrad-view-1.webp",
+      "label": "Кафедральный собор"
+    },
+    {
+      "file": "kaliningrad-view-2.webp",
+      "label": "Дюны Куршской косы"
+    }
+  ],
+  "murmansk.webp": [
+    {
+      "file": "murmansk-real-1.webp",
+      "label": "Мурманск",
+      "author": "Tom Thiel",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Murmansk_(cropped).jpg"
+    },
+    {
+      "file": "murmansk-real-2.webp",
+      "label": "Териберка",
+      "author": "Ted.ns",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5_%D0%BD%D0%B0%D0%B4_%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D1%8B%D0%BC_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D0%BC%D0%B5%D1%82%D0%B5%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B5%D0%B9.jpg"
+    },
+    {
+      "file": "murmansk-view-1.webp",
+      "label": "Зимняя Териберка"
+    },
+    {
+      "file": "murmansk-view-2.webp",
+      "label": "Северное сияние в Заполярье"
+    }
+  ],
+  "uzbekistan.webp": [
+    {
+      "file": "uzbekistan-real-1.webp",
+      "label": "Регистан",
+      "author": "Registan_-_Gusjer.jpg : Gustavo Jeronimo from Aranjuez, Spain derivative work: MrPanyGoff",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg"
+    },
+    {
+      "file": "uzbekistan-real-2.webp",
+      "label": "Шахи-Зинда",
+      "author": "Petar Milošević",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shah-i-Zinda,_Samarkand_(Shohi-Zinda_majmuasi,_Samarqand,_%D0%A8%D0%B0%D1%85%D0%B8_%D0%97%D0%B8%D0%BD%D0%B4%D0%B0).jpg"
+    },
+    {
+      "file": "uzbekistan-view-1.webp",
+      "label": "Ансамбль Регистан"
+    },
+    {
+      "file": "uzbekistan-view-2.webp",
+      "label": "Шахи-Зинда"
+    }
+  ],
+  "suzdal.webp": [
+    {
+      "file": "suzdal-real-3.webp",
+      "label": "Суздаль",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:SuzdalPanoramaC_9345.jpg"
+    },
+    {
+      "file": "suzdal-view-1.webp",
+      "label": "Суздальский кремль"
+    },
+    {
+      "file": "suzdal-view-2.webp",
+      "label": "Берег Каменки"
+    }
+  ],
+  "karachay.webp": [
+    {
+      "file": "karachay-real-2.webp",
+      "label": "Теберда",
+      "author": "Iltever at ru.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Teberda.jpg"
+    },
+    {
+      "file": "karachay-real-3.webp",
+      "label": "Тебердинский заповедник",
+      "author": "Drevotochets (Малафеева Елена)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%B0_%D0%A7%D0%BE%D1%82%D1%87%D0%B0,_%D0%A2%D0%B5%D0%B1%D0%B5%D1%80%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA,_%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82_2017_%D0%B3.jpg"
+    },
+    {
+      "file": "karachay-real-1.webp",
+      "label": "Домбай",
+      "author": "Carliwyy24",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%B1%D0%B0%D0%B9_%D0%BB%D0%B5%D1%82%D0%BE%D0%BC.JPG"
+    },
+    {
+      "file": "karachay-view-1.webp",
+      "label": "Вершины Домбая"
+    },
+    {
+      "file": "karachay-view-2.webp",
+      "label": "Теберда"
+    }
+  ],
+  "uae.webp": [
+    {
+      "file": "uae-real-1.webp",
+      "label": "Побережье Дубая",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg"
+    },
+    {
+      "file": "uae-real-3.webp",
+      "label": "Дубай-Крик",
+      "author": "Phil6007",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_view_of_Dubai_Creek.jpg"
+    },
+    {
+      "file": "uae-view-1.webp",
+      "label": "Побережье Джумейры"
+    },
+    {
+      "file": "uae-view-2.webp",
+      "label": "Квартал Аль-Фахиди"
+    }
+  ],
+  "thailand.webp": [
+    {
+      "file": "thailand-real-1.webp",
+      "label": "Краби",
+      "author": "Luxure",
+      "license": "CC BY 3.0 au",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/au/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:KohPhiPhi.JPG"
+    },
+    {
+      "file": "thailand-real-2.webp",
+      "label": "Рейли",
+      "author": "kallerna",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg"
+    },
+    {
+      "file": "thailand-view-1.webp",
+      "label": "Пляж Рейли"
+    },
+    {
+      "file": "thailand-view-2.webp",
+      "label": "Андаманское побережье"
+    }
+  ],
+  "belarus.webp": [
+    {
+      "file": "belarus-real-2.webp",
+      "label": "Мирский замок",
+      "author": "Вадзім Новикаў",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9C%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BC%D0%BA%D0%B0.JPG"
+    },
+    {
+      "file": "belarus-real-3.webp",
+      "label": "Несвижский замок",
+      "author": "Сяргей Кончар ( https://fgb.by/viewtopic.php?p=48709&highlight=#48709 )",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D1%8F%D1%81%D0%B2%D1%96%D0%B6_%D1%96_%D0%9D%D1%8F%D1%81%D0%B2%D1%96%D0%B6%D1%81%D0%BA%D1%96_%D0%B7%D0%B0%D0%BC%D0%B0%D0%BA_12.jpg"
+    },
+    {
+      "file": "belarus-view-1.webp",
+      "label": "Верхний город Минска"
+    },
+    {
+      "file": "belarus-view-2.webp",
+      "label": "Мирский замок"
+    }
+  ]
+}

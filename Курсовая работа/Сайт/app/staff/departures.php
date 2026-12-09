@@ -1,11 +1,11 @@
 <?php
-$tours = all('SELECT id,title FROM tours ORDER BY title');
+$tours = all('SELECT id,title FROM tours WHERE is_archived=0 ORDER BY title');
 $filterTour = ctype_digit(input('tour')) ? input('tour') : '';
 $dates = all("SELECT x.*,t.title,x.capacity-COALESCE((SELECT SUM(b.people) FROM bookings b
     WHERE b.departure_id=x.id AND b.status <> 'cancelled'),0) AS remaining FROM departures x JOIN tours t ON t.id=x.tour_id"
-    . ($filterTour ? ' WHERE x.tour_id=?' : '') . ' ORDER BY x.starts_on,x.id', $filterTour ? [$filterTour] : []);
+    . ' WHERE t.is_archived=0' . ($filterTour ? ' AND x.tour_id=?' : '') . ' ORDER BY x.starts_on,x.id', $filterTour ? [$filterTour] : []);
 $id = ctype_digit(input('edit')) ? (int) input('edit') : 0;
-$date = $id ? one('SELECT * FROM departures WHERE id=?',[$id]) : null;
+$date = $id ? one('SELECT x.* FROM departures x JOIN tours t ON t.id=x.tour_id WHERE x.id=? AND t.is_archived=0',[$id]) : null;
 ?>
 <section class="staff-section">
     <div class="section-heading"><h2>Даты и места</h2><a href="<?= e(url('staff',['tab'=>'departures'])) ?>#departure-editor">Добавить выезд</a></div>

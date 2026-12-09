@@ -22,9 +22,10 @@ try {
                 if ($password !== secret_input('confirmation')) {
                     throw new Validation('Пароли не совпадают.');
                 }
+                $hash = password_hash($password, PASSWORD_DEFAULT);
                 try {
                     run("INSERT INTO users (name,email,password_hash) VALUES (?,?,?)",
-                        [$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
+                        [$name, $email, $hash]);
                 } catch (PDOException $exception) {
                     if ($exception->getCode() === '23000') {
                         throw new Validation('Этот адрес уже использован для регистрации.');
@@ -35,17 +36,51 @@ try {
                 flash('Аккаунт создан.');
                 redirect('account');
             }
-            $account = one('SELECT id,password_hash,role,active FROM users WHERE email=?', [$email]);
+            $account = one('SELECT id,password_hash,role,active,auth_version FROM users WHERE email=?', [$email]);
             if (!$account || !$account['active'] || !password_verify($password, $account['password_hash'])) {
                 throw new Validation('Проверьте адрес и пароль.');
             }
-            sign_in((int) $account['id']);
+            sign_in((int) $account['id'], (int) $account['auth_version']);
             redirect($account['role'] === 'tourist' ? 'account' : 'staff');
 
         case 'logout':
             $_SESSION = [];
             session_regenerate_id(true);
             redirect('home');
+
+        case 'profile_save':
+            $current = require_role('tourist');
+            $back = 'account';
+            $parameters = ['tab'=>'profile'];
+            run('UPDATE users SET name=? WHERE id=?', [text_field('name',2,80,'Имя'), $current['id']]);
+            flash('Имя сохранено.');
+            redirect($back, $parameters);
+
+        case 'password_change':
+            $current = require_role('tourist');
+            $back = 'account';
+            $parameters = ['tab'=>'security'];
+            $newPassword = secret_input('new_password');
+            $oldPassword = secret_input('current_password');
+            if (strlen($newPassword) < 10 || strlen($newPassword) > 72 || str_contains($newPassword, "\0")) {
+                throw new Validation('Длина нового пароля — от 10 до 72 байт.');
+            }
+            if ($newPassword !== secret_input('confirmation')) throw new Validation('Новые пароли не совпадают.');
+            $version = atomic(function () use ($current, $oldPassword, $newPassword): int {
+                $row = one('SELECT password_hash,auth_version FROM users WHERE id=? AND active=1 FOR UPDATE', [$current['id']]);
+                if (!$row || !password_verify($oldPassword, $row['password_hash'])) {
+                    throw new Validation('Текущий пароль указан неверно.');
+                }
+                if (password_verify($newPassword, $row['password_hash'])) {
+                    throw new Validation('Выберите новый пароль, который отличается от текущего.');
+                }
+                $version = (int) $row['auth_version'] + 1;
+                run('UPDATE users SET password_hash=?,auth_version=? WHERE id=?', [password_hash($newPassword, PASSWORD_DEFAULT),$version,$current['id']]);
+                return $version;
+            });
+            sign_in((int) $current['id'], $version);
+            flash('Пароль изменён. Остальные сеансы завершены.');
+            redirect($back, $parameters);
 
         case 'favorite':
             $current = require_role('tourist');
@@ -121,18 +156,19 @@ try {
         case 'booking_status':
         case 'destination':
         case 'tour_save':
+        case 'tour_delete':
         case 'departure':
         case 'staff_user':
             $current = require_role('manager', 'admin');
             $tab = match ($action) {
-                'destination','tour_save' => 'catalog', 'departure' => 'departures',
+                'destination','tour_save','tour_delete' => 'catalog', 'departure' => 'departures',
                 'staff_user' => 'users', default => 'bookings',
             };
             $back = 'staff';
             $parameters = ['tab' => $tab];
             require dirname(__DIR__) . '/app/staff-actions.php';
             staff_change($action, $current);
-            flash('Изменения сохранены.');
+            flash($action === 'tour_delete' ? 'Тур удалён из каталога. История заявок сохранена.' : 'Изменения сохранены.');
             redirect('staff', $parameters);
 
         default:
