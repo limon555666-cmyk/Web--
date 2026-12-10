@@ -11,6 +11,7 @@ try {
         case 'register':
         case 'login':
             $back = $action;
+            $parameters = booking_return_params(true);
             $email = strtolower(text_field('email', 3, 190, 'Электронная почта'));
             $password = secret_input('password');
             if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8 || strlen($password) > 72
@@ -34,14 +35,14 @@ try {
                 }
                 sign_in((int) db()->lastInsertId());
                 flash('Аккаунт создан.');
-                redirect('account');
+                redirect_after_auth('tourist', $parameters);
             }
             $account = one('SELECT id,password_hash,role,active,auth_version FROM users WHERE email=?', [$email]);
             if (!$account || !$account['active'] || !password_verify($password, $account['password_hash'])) {
                 throw new Validation('Проверьте адрес и пароль.');
             }
             sign_in((int) $account['id'], (int) $account['auth_version']);
-            redirect($account['role'] === 'tourist' ? 'account' : 'staff');
+            redirect_after_auth($account['role'], $parameters);
 
         case 'logout':
             $_SESSION = [];
@@ -157,18 +158,37 @@ try {
         case 'destination':
         case 'tour_save':
         case 'tour_delete':
+        case 'tour_restore':
         case 'departure':
         case 'staff_user':
             $current = require_role('manager', 'admin');
             $tab = match ($action) {
-                'destination','tour_save','tour_delete' => 'catalog', 'departure' => 'departures',
+                'destination','tour_save','tour_delete','tour_restore' => 'catalog', 'departure' => 'departures',
                 'staff_user' => 'users', default => 'bookings',
             };
             $back = 'staff';
             $parameters = ['tab' => $tab];
-            require dirname(__DIR__) . '/app/staff-actions.php';
-            staff_change($action, $current);
-            flash($action === 'tour_delete' ? 'Тур удалён из каталога. История заявок сохранена.' : 'Изменения сохранены.');
+            if ($action === 'tour_restore') {
+                $parameters['archive'] = 1;
+            }
+            if ($action === 'departure' && ctype_digit(input('tour_filter', true))) {
+                $parameters['tour'] = input('tour_filter', true);
+            }
+            require_once dirname(__DIR__) . '/app/staff-actions.php';
+            try {
+                staff_change($action, $current);
+            } catch (Validation $exception) {
+                $retry = staff_remember_form($action, $current, $parameters, $exception->getMessage());
+                if ($retry) {
+                    redirect('staff', $retry[0], $retry[1]);
+                }
+                throw $exception;
+            }
+            flash(match ($action) {
+                'tour_delete' => 'Тур перенесён в архив. История заявок сохранена.',
+                'tour_restore' => 'Тур восстановлен. Он скрыт в каталоге.',
+                default => 'Изменения сохранены.',
+            });
             redirect('staff', $parameters);
 
         default:

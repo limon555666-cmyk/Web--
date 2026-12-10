@@ -60,10 +60,34 @@ function url(string $page = 'home', array $params = []): string
     return 'index.php' . ($page === 'home' && !$params ? '' : '?' . http_build_query(['page' => $page] + $params));
 }
 
-function redirect(string $page, array $params = []): never
+function redirect(string $page, array $params = [], string $fragment = ''): never
 {
-    header('Location: ' . url($page, $params), true, 303);
+    header('Location: ' . url($page, $params) . ($fragment === '' ? '' : '#' . rawurlencode($fragment)), true, 303);
     exit;
+}
+
+function booking_return_params(bool $post = false): array
+{
+    $tour = input('tour', $post);
+    if (!preg_match('/\A[a-z0-9-]{1,80}\z/', $tour)) {
+        return [];
+    }
+
+    $departure = input('departure', $post);
+    return ['tour' => $tour] + (preg_match('/\A[1-9][0-9]{0,18}\z/', $departure) ? ['departure' => $departure] : []);
+}
+
+function redirect_after_auth(string $role, array $return): never
+{
+    if ($role !== 'tourist') {
+        redirect('staff');
+    }
+    if (isset($return['tour']) && one('SELECT id FROM tours WHERE slug=? AND is_published=1 AND is_archived=0', [$return['tour']])) {
+        $tour = $return['tour'];
+        unset($return['tour']);
+        redirect('tour', ['id' => $tour] + $return, 'booking-title');
+    }
+    redirect('account');
 }
 
 function flash(string $message, string $kind = 'success'): void

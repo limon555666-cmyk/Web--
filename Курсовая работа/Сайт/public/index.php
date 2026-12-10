@@ -17,8 +17,11 @@ try {
     $current = user();
     if ($page === 'account') $current = require_role('tourist');
     if ($page === 'staff') $current = require_role('manager','admin');
-    if (in_array($page, ['login','register'], true) && $current) {
-        redirect($current['role'] === 'tourist' ? 'account' : 'staff');
+    if (in_array($page, ['login','register'], true)) {
+        $return = booking_return_params();
+        if ($current) {
+            redirect_after_auth($current['role'], $return);
+        }
     }
     if ($page === 'tour') {
         $tour = one('SELECT t.*,d.name AS destination,d.country FROM tours t JOIN destinations d ON d.id=t.destination_id

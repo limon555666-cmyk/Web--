@@ -2,6 +2,8 @@
 $tabs = ['bookings'=>'Заявки','catalog'=>'Каталог','departures'=>'Выезды','stats'=>'Статистика'];
 if ($current['role'] === 'admin') $tabs['users']='Пользователи';
 $tab = array_key_exists(input('tab'),$tabs) ? input('tab') : 'bookings';
+require_once dirname(__DIR__) . '/staff-actions.php';
+$staffForm = staff_take_form($current, $tab);
 ?>
 <div class="wrap inner">
     <div class="section-heading account-heading">

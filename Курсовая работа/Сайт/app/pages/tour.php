@@ -80,7 +80,13 @@ $saved = $tourist && one('SELECT tour_id FROM favorites WHERE user_id=? AND tour
                     </form>
                 <?php elseif (!$current): ?>
                     <ul class="date-list"><?php foreach ($availableDates as $date): ?><li><?= e(date_label($date['starts_on'])) ?> <span>мест <?= e($date['available']) ?></span></li><?php endforeach; ?></ul>
-                    <a class="button primary" href="<?= e(url('login')) ?>">Войти для заявки</a>
+                    <?php
+                    $loginParams = ['tour' => $tour['slug']];
+                    if (input('departure') === (string) $selectedDeparture['id']) {
+                        $loginParams['departure'] = $selectedDeparture['id'];
+                    }
+                    ?>
+                    <a class="button primary" href="<?= e(url('login', $loginParams)) ?>">Войти для заявки</a>
                 <?php else: ?>
                     <p>Оформление заявок доступно в кабинете туриста.</p>
                 <?php endif; ?>

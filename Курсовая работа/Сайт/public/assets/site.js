@@ -94,8 +94,26 @@ for (const form of document.querySelectorAll('[data-catalog-filters]')) {
     const { zone, country, place, max } = form.elements;
     const budget = form.querySelector('[data-budget]');
     const flight = form.querySelector('[data-filter-flight]');
+    const filterToggle = form.querySelector('[data-filter-toggle]');
+    const extraFilters = document.getElementById(filterToggle.getAttribute('aria-controls'));
+    const narrowCatalog = matchMedia('(max-width: 41rem)');
     const icons = {zone:'✈',country:'⌖',place:'⌖',kind:'🎒',season:'☀',date:'▦',max:'🧳',sort:'✈'};
     let motion;
+    let filtersExpanded = Array.from(extraFilters.querySelectorAll('input, select')).some(field => field.value !== '');
+
+    function showFilters() {
+        filterToggle.hidden = !narrowCatalog.matches;
+        extraFilters.hidden = narrowCatalog.matches && !filtersExpanded;
+        filterToggle.setAttribute('aria-expanded', String(!extraFilters.hidden));
+        filterToggle.textContent = filtersExpanded ? 'Свернуть фильтры' : 'Все фильтры';
+    }
+
+    filterToggle.addEventListener('click', () => {
+        filtersExpanded = !filtersExpanded;
+        showFilters();
+    });
+    narrowCatalog.addEventListener('change', showFilters);
+    showFilters();
 
     function limitChoices(select, visible) {
         for (const option of select.options) {

@@ -1,6 +1,47 @@
 <?php
 declare(strict_types=1);
 
+function staff_remember_form(string $action, array $current, array $parameters, string $message): ?array
+{
+    $form = match ($action) {
+        'tour_save' => ['tour-editor', 'edit', ['title','destination','kind','days','price','first_date','first_capacity','image','summary','itinerary','includes','published']],
+        'destination' => ['destination-editor', 'edit_destination', ['name','country','zone']],
+        'departure' => ['departure-editor', 'edit', ['tour_id','date','capacity','open']],
+        default => null,
+    };
+    if (!$form) {
+        return null;
+    }
+
+    [$anchor, $editKey, $keys] = $form;
+    $values = [];
+    foreach ($keys as $key) {
+        $values[$key] = substr(input($key, true), 0, $key === 'itinerary' ? 16000 : 1600);
+    }
+    $id = input('id', true);
+    if (ctype_digit($id) && (int) $id > 0) {
+        $parameters[$editKey] = (int) $id;
+    }
+    $token = bin2hex(random_bytes(12));
+    $forms = array_slice($_SESSION['staff_forms'] ?? [], -4, null, true);
+    $forms[$token] = ['user' => $current['id'], 'tab' => $parameters['tab'], 'action' => $action, 'values' => $values, 'message' => $message];
+    $_SESSION['staff_forms'] = $forms;
+    $parameters['form_state'] = $token;
+
+    return [$parameters, $anchor];
+}
+
+function staff_take_form(array $current, string $tab): ?array
+{
+    $token = input('form_state');
+    $form = $_SESSION['staff_forms'][$token] ?? null;
+    if (!$form || $form['tab'] !== $tab || $form['user'] !== $current['id']) {
+        return null;
+    }
+    unset($_SESSION['staff_forms'][$token]);
+    return $form;
+}
+
 function staff_change(string $action, array $current): void
 {
     switch ($action) {
@@ -86,6 +127,17 @@ function staff_change(string $action, array $current): void
             $id = number_field('id',1,PHP_INT_MAX,'Тур');
             if (!run('UPDATE tours SET is_archived=1,is_published=0 WHERE id=? AND is_archived=0', [$id])->rowCount()) {
                 throw new Validation('Тур уже удалён или не существует.');
+            }
+            break;
+
+        case 'tour_restore':
+            if ($current['role'] !== 'admin') {
+                http_response_code(403);
+                exit('Восстановление туров доступно только администратору.');
+            }
+            $id = number_field('id',1,PHP_INT_MAX,'Тур');
+            if (!run('UPDATE tours SET is_archived=0,is_published=0 WHERE id=? AND is_archived=1', [$id])->rowCount()) {
+                throw new Validation('Тур уже восстановлен или не существует.');
             }
             break;
 
