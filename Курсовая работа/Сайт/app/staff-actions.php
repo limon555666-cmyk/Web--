@@ -48,12 +48,15 @@ function staff_change(string $action, array $current): void
         case 'booking_status':
             $id = number_field('id', 1, PHP_INT_MAX, 'Заявка');
             $next = choice('status', array_keys(STATUSES));
-            $previous = one('SELECT status FROM bookings WHERE id=?', [$id])['status'] ?? '';
-            $transitions = ['new' => ['confirmed','cancelled'], 'confirmed' => ['completed','cancelled']];
-            if (!in_array($next, $transitions[$previous] ?? [], true)
-                || !run('UPDATE bookings SET status=? WHERE id=? AND status=?', [$next,$id,$previous])->rowCount()) {
-                throw new Validation('Этот переход между статусами недоступен.');
-            }
+            atomic(function () use ($id, $next): void {
+                $previous = one('SELECT status FROM bookings WHERE id=? FOR UPDATE', [$id])['status'] ?? '';
+                $transitions = ['new' => ['confirmed','cancelled'], 'confirmed' => ['completed','cancelled']];
+                if (!in_array($next, $transitions[$previous] ?? [], true)) {
+                    throw new Validation('Этот переход между статусами недоступен.');
+                }
+                run('UPDATE bookings SET status=? WHERE id=?', [$next,$id]);
+                run('INSERT INTO booking_status_history (booking_id,status) VALUES (?,?)', [$id,$next]);
+            });
             break;
 
         case 'destination':
@@ -118,6 +121,24 @@ function staff_change(string $action, array $current): void
                 });
             }
             break;
+
+        case 'tour_duplicate':
+            if ($current['role'] !== 'admin') {
+                http_response_code(403);
+                exit('Дублирование туров доступно только администратору.');
+            }
+            $id = number_field('tour_id',1,PHP_INT_MAX,'Тур');
+            $slug = 'tour-' . bin2hex(random_bytes(5));
+            $copied = run("INSERT INTO tours
+                (destination_id,slug,title,category,days,price,image,summary,itinerary,includes_text,is_published,is_archived)
+                SELECT destination_id,?,CONCAT(RTRIM(LEFT(title,112)), ' (копия)'),category,days,price,image,
+                    summary,itinerary,includes_text,0,0 FROM tours WHERE id=? AND is_archived=0", [$slug,$id])->rowCount();
+            if (!$copied) {
+                throw new Validation('Тур в архиве или не существует.');
+            }
+            $newId = (int) db()->lastInsertId();
+            flash('Создана копия тура. Она скрыта в каталоге.');
+            redirect('staff', ['tab'=>'catalog','edit'=>$newId], 'tour-editor');
 
         case 'tour_delete':
             if ($current['role'] !== 'admin') {

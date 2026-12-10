@@ -1,11 +1,14 @@
 <?php
 $status = array_key_exists(input('status'),STATUSES) ? input('status') : '';
-$rows = booking_rows(null, $status);
+$search = input('q');
+$rows = booking_rows(null, $status, search: $search);
 ?>
 <form class="panel filters staff-filter" action="index.php" method="get">
     <input type="hidden" name="page" value="staff"><input type="hidden" name="tab" value="bookings">
+    <label>Номер, имя или почта<input type="search" name="q" value="<?= e($search) ?>" maxlength="190"></label>
     <label>Статус<select name="status"><option value="">Все заявки</option><?php choices(STATUSES,$status); ?></select></label>
     <button class="button outline">Показать</button>
+    <?php if ($search !== '' || $status !== ''): ?><a href="<?= e(url('staff',['tab'=>'bookings'])) ?>">Сбросить</a><?php endif; ?>
 </form>
 <div class="booking-list">
     <?php if (!$rows): ?><p class="panel empty">По этим условиям заявок нет.</p><?php endif; ?>
@@ -22,6 +25,8 @@ $rows = booking_rows(null, $status);
             <?php if ($next): ?>
                 <form class="actions" method="post" action="action.php">
                     <?php hidden_action('booking_status'); ?><input type="hidden" name="id" value="<?= e($item['id']) ?>">
+                    <input type="hidden" name="booking_q" value="<?= e($search) ?>">
+                    <input type="hidden" name="booking_filter_status" value="<?= e($status) ?>">
                     <label>Новый статус <select name="status"><?php foreach ($next as $value): ?><option value="<?= e($value) ?>"><?= e(STATUSES[$value]) ?></option><?php endforeach; ?></select></label>
                     <button class="button primary" type="submit">Сохранить статус</button>
                 </form>

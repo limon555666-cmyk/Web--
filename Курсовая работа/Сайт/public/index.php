@@ -12,10 +12,10 @@ require dirname(__DIR__) . '/app/views.php';
 $page = input('page') ?: 'home';
 $titles = ['home'=>'Туры из Воронежа','catalog'=>'Каталог туров','tour'=>'Маршрут','login'=>'Вход','register'=>'Регистрация',
     'account'=>'Личный кабинет','staff'=>'Панель управления','help'=>'Как забронировать','calendar'=>'Календарь выездов',
-    'photos'=>'Источники фотографий'];
+    'photos'=>'Источники фотографий','compare'=>'Сравнение туров'];
 try {
     $current = user();
-    if ($page === 'account') $current = require_role('tourist');
+    if (in_array($page, ['account','compare'], true)) $current = require_role('tourist');
     if ($page === 'staff') $current = require_role('manager','admin');
     if (in_array($page, ['login','register'], true)) {
         $return = booking_return_params();

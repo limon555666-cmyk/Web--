@@ -46,6 +46,10 @@ $placeDraft = $placeForm['values'] ?? [];
                     <?php else: ?>
                         <a href="<?= e(url('staff',['tab'=>'catalog','edit'=>$tour['id']])) ?>#tour-editor">Изменить</a>
                         <?php if ($canArchive): ?>
+                            <form action="action.php" method="post">
+                                <?php hidden_action('tour_duplicate'); ?><input type="hidden" name="tour_id" value="<?= e($tour['id']) ?>">
+                                <button class="button outline compact" type="submit" aria-label="Дублировать тур «<?= e($tour['title']) ?>»">Дублировать</button>
+                            </form>
                             <details class="tour-remove">
                                 <summary>В архив</summary>
                                 <form action="action.php" method="post">

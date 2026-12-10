@@ -12,8 +12,8 @@ $tab = array_key_exists(input('tab'), $tabs) ? input('tab') : 'bookings';
         <?php endforeach; ?>
     </nav>
     <?php if ($tab === 'favorites'): ?>
-        <?php $saved = all('SELECT t.*,d.name AS destination,d.country,d.zone FROM favorites f JOIN tours t ON t.id=f.tour_id
-            JOIN destinations d ON d.id=t.destination_id WHERE f.user_id=? AND t.is_published=1 ORDER BY t.id', [$current['id']]); ?>
+        <?php $saved = favorite_tours((int) $current['id']); ?>
+        <?php if (count($saved) >= 2): ?><p><a class="button outline" href="<?= e(url('compare')) ?>">Сравнить туры</a></p><?php endif; ?>
         <?php if ($saved): tour_cards($saved); else: ?><div class="panel empty"><p>Здесь появятся сохранённые туры.</p><a href="<?= e(url('catalog')) ?>">Перейти в каталог</a></div><?php endif; ?>
     <?php elseif ($tab === 'profile'): ?>
         <section class="panel profile-panel" aria-labelledby="profile-title">
@@ -40,10 +40,41 @@ $tab = array_key_exists(input('tab'), $tabs) ? input('tab') : 'bookings';
             </form>
         </section>
     <?php else: ?>
-        <?php $bookings = booking_rows((int) $current['id']); ?>
+        <?php
+        $bookings = booking_rows((int) $current['id']);
+        $historyByBooking = [];
+        if ($bookings) {
+            $history = all('SELECT h.booking_id,h.status,h.changed_at FROM booking_status_history h
+                JOIN bookings b ON b.id=h.booking_id WHERE b.user_id=? ORDER BY h.changed_at,h.id', [$current['id']]);
+            foreach ($history as $change) {
+                $historyByBooking[$change['booking_id']][] = $change;
+            }
+        }
+        $eventLabels = ['confirmed'=>'Заявка подтверждена','completed'=>'Поездка завершена','cancelled'=>'Заявка отменена'];
+        $eventOrder = ['confirmed'=>1,'completed'=>3,'cancelled'=>3];
+        ?>
         <?php if (!$bookings): ?><div class="panel empty"><p>У тебя пока нет заявок.</p><a href="<?= e(url('catalog')) ?>">Выбрать тур</a></div><?php endif; ?>
         <div class="booking-list">
-        <?php foreach ($bookings as $entry): ?>
+        <?php foreach ($bookings as $entry):
+            $changes = $historyByBooking[$entry['id']] ?? [];
+            $events = [[$entry['created_at'], 0, 'Заявка отправлена']];
+            foreach ($changes as $change) {
+                $status = $change['status'];
+                $events[] = [$change['changed_at'], $eventOrder[$status], $eventLabels[$status]];
+            }
+            if ($entry['demo_paid_at']) {
+                $events[] = [$entry['demo_paid_at'], 2, 'Отмечена учебная оплата'];
+            }
+            sort($events);
+            if (isset($eventLabels[$entry['status']]) && !in_array($entry['status'], array_column($changes, 'status'), true)) {
+                $events[] = [null, 0, $eventLabels[$entry['status']]];
+            }
+            $nextStep = match ($entry['status']) {
+                'new' => 'Дождитесь подтверждения менеджера. Статус обновится здесь.',
+                'confirmed' => $entry['demo_paid_at'] ? 'Учебная оплата отмечена. Сведения о выезде — в карточке тура.' : 'Можно выполнить учебную оплату.',
+                'completed', 'cancelled' => 'По этой заявке действий больше нет.',
+            };
+        ?>
             <article class="panel booking-row">
                 <div>
                     <p class="meta">Заявка № <?= e($entry['id']) ?> · <?= e(date_label($entry['created_at'])) ?></p>
@@ -55,6 +86,15 @@ $tab = array_key_exists(input('tab'), $tabs) ? input('tab') : 'bookings';
                     <span class="status <?= e($entry['status']) ?>"><?= e(STATUSES[$entry['status']]) ?></span>
                     <strong><?= e(rub($entry['people'] * $entry['price_per_person'])) ?></strong>
                 </div>
+                <p class="booking-next muted"><?= e($nextStep) ?></p>
+                <details class="booking-history">
+                    <summary>История заявки</summary>
+                    <ol>
+                        <?php foreach ($events as [$when, , $event]): ?>
+                            <li><?= e($event) ?> <span class="muted"><?= $when === null ? '· Дата не записана' : '· ' . e(date_label($when)) ?></span></li>
+                        <?php endforeach; ?>
+                    </ol>
+                </details>
                 <?php if ($entry['status'] === 'confirmed' && !$entry['demo_paid_at']): ?>
                     <details class="demo-payment">
                         <summary>Демонстрационная оплата</summary>

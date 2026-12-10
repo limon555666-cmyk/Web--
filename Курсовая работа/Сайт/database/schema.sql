@@ -78,3 +78,12 @@ CREATE TABLE IF NOT EXISTS bookings (
     INDEX departure_status (departure_id, status),
     INDEX created_status (created_at, status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS booking_status_history (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    booking_id INT UNSIGNED NOT NULL,
+    status ENUM('confirmed','completed','cancelled') NOT NULL,
+    changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (booking_id) REFERENCES bookings(id),
+    INDEX booking_history_order (booking_id, changed_at, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

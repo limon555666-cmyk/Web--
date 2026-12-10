@@ -1,9 +1,11 @@
 <?php
 $places = all('SELECT id,name,country,zone FROM destinations
-    WHERE EXISTS (SELECT 1 FROM tours t WHERE t.destination_id=destinations.id AND t.is_published=1)
+    WHERE EXISTS (SELECT 1 FROM tours t WHERE t.destination_id=destinations.id AND t.is_published=1 AND t.is_archived=0)
     ORDER BY country,name');
 $countryZones = array_column($places,'zone','country');
+preg_match('/\A.{0,120}/us', input('q'), $search);
 $filter = [
+    'q' => $search[0] ?? '',
     'zone' => array_key_exists(input('zone'), ZONES) ? input('zone') : '',
     'kind' => array_key_exists(input('kind'), CATEGORIES) ? input('kind') : '',
     'country' => isset($countryZones[input('country')]) ? input('country') : '',
@@ -19,6 +21,7 @@ $tours = catalog($filter);
     <?php page_heading('Каталог туров', 'Выберите направление, сезон, даты и бюджет.'); ?>
     <form class="panel filters catalog-filters" method="get" action="index.php" data-catalog-filters>
         <input type="hidden" name="page" value="catalog">
+        <label class="span-all">Поиск тура<input type="search" name="q" maxlength="120" placeholder="Название, направление или страна" value="<?= e($filter['q']) ?>"></label>
         <label>Направление<select name="place"><option value="">Все направления</option>
             <?php foreach ($places as $place): ?><option value="<?= e($place['id']) ?>" data-country="<?= e($place['country']) ?>" data-zone="<?= e($place['zone']) ?>" <?= $filter['place'] === (string) $place['id'] ? 'selected' : '' ?>><?= e($place['name']) ?></option><?php endforeach; ?>
         </select></label>
@@ -42,5 +45,5 @@ $tours = catalog($filter);
         <span class="filter-flight" aria-hidden="true" data-filter-flight></span>
     </form>
     <div class="section-heading results"><h2>Подходящие туры <small><?= count($tours) ?></small></h2></div>
-    <?php tour_cards($tours); ?>
+    <?php tour_cards($tours, true); ?>
 </div>

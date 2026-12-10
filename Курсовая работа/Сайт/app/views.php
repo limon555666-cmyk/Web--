@@ -14,6 +14,7 @@ function open_page(string $title, string $page, ?array $current): void
     <title><?= e($title) ?> · Туда Сюда</title>
     <link rel="icon" href="assets/images/tuda-mark.webp" type="image/webp">
     <link rel="stylesheet" href="assets/site.css">
+    <?php if ($page === 'compare'): ?><link rel="stylesheet" href="assets/catalog-features.css"><?php endif; ?>
     <script defer src="assets/site.js"></script>
 </head>
 <body>
@@ -83,7 +84,7 @@ function logout_form(): void
     ?><form action="action.php" method="post"><?php hidden_action('logout'); ?><button class="button compact sign-out" type="submit">Выйти</button></form><?php
 }
 
-function tour_cards(array $tours): void
+function tour_cards(array $tours, bool $showDeparture = false): void
 {
     if (!$tours) {
         ?><div class="panel empty"><p>По этим условиям туров пока нет.</p><a href="<?= e(url('catalog')) ?>">Открыть весь каталог</a></div><?php
@@ -101,6 +102,13 @@ function tour_cards(array $tours): void
                 <p class="meta"><?= e(CATEGORIES[$tour['category']]) ?> · <?= e($tour['days']) ?> дн.</p>
                 <h3><a href="<?= e(url('tour', ['id' => $tour['slug']])) ?>"><?= e($tour['title']) ?></a></h3>
                 <p><?= e($tour['summary']) ?></p>
+                <?php if ($showDeparture): ?>
+                    <?php if ($tour['next_starts_on']): ?>
+                        <p class="meta">Ближайший выезд <time datetime="<?= e($tour['next_starts_on']) ?>"><?= e(date_label($tour['next_starts_on'])) ?></time> · Свободных мест <?= e($tour['next_available']) ?></p>
+                    <?php else: ?>
+                        <p class="meta">Нет доступных выездов</p>
+                    <?php endif; ?>
+                <?php endif; ?>
                 <div class="card-bottom"><strong>от <?= e(rub($tour['price'])) ?></strong><a aria-label="Подробнее о туре <?= e($tour['title']) ?>" href="<?= e(url('tour', ['id' => $tour['slug']])) ?>">Подробнее ↗</a></div>
             </div>
         </article>

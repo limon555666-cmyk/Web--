@@ -206,6 +206,10 @@ th { background: #eaf0e5; }
 .form-details .fields { margin-top: .7rem; }
 .staff-row-actions { display: grid; gap: .35rem; min-width: 7rem; }
 .staff-tour-label { display: none; }
+.booking-next, .booking-history { grid-column: 1 / -1; margin: 0; }
+.booking-history summary { cursor: pointer; color: var(--green); font-weight: 650; }
+.booking-history ol { margin: .55rem 0 0; padding-inline-start: 1.4rem; }
+.booking-history li + li { margin-top: .25rem; }
 .tour-remove summary, .button.danger { color: #7b402e; }
 .tour-remove form { padding-block: .4rem; }
 .tour-remove p { font-size: .78rem; margin-bottom: .4rem; }

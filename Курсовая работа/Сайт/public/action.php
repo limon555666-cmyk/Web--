@@ -145,11 +145,14 @@ try {
                 }
                 flash('Демонстрационная оплата отмечена. Списание не выполнялось.');
             } else {
-                $changed = run("UPDATE bookings SET status='cancelled' WHERE id=? AND user_id=?
-                    AND status IN ('new','confirmed') AND demo_paid_at IS NULL", [$id,$current['id']])->rowCount();
-                if (!$changed) {
-                    throw new Validation('Эту заявку может изменить только менеджер.');
-                }
+                atomic(function () use ($id, $current): void {
+                    $changed = run("UPDATE bookings SET status='cancelled' WHERE id=? AND user_id=?
+                        AND status IN ('new','confirmed') AND demo_paid_at IS NULL", [$id,$current['id']])->rowCount();
+                    if (!$changed) {
+                        throw new Validation('Эту заявку может изменить только менеджер.');
+                    }
+                    run("INSERT INTO booking_status_history (booking_id,status) VALUES (?,'cancelled')", [$id]);
+                });
                 flash('Заявка отменена.');
             }
             redirect('account');
@@ -159,11 +162,12 @@ try {
         case 'tour_save':
         case 'tour_delete':
         case 'tour_restore':
+        case 'tour_duplicate':
         case 'departure':
         case 'staff_user':
             $current = require_role('manager', 'admin');
             $tab = match ($action) {
-                'destination','tour_save','tour_delete','tour_restore' => 'catalog', 'departure' => 'departures',
+                'destination','tour_save','tour_delete','tour_restore','tour_duplicate' => 'catalog', 'departure' => 'departures',
                 'staff_user' => 'users', default => 'bookings',
             };
             $back = 'staff';
@@ -173,6 +177,16 @@ try {
             }
             if ($action === 'departure' && ctype_digit(input('tour_filter', true))) {
                 $parameters['tour'] = input('tour_filter', true);
+            }
+            if ($action === 'booking_status') {
+                $search = input('booking_q', true);
+                $filterStatus = input('booking_filter_status', true);
+                if ($search !== '' && preg_match('/\A.{1,190}\z/us', $search)) {
+                    $parameters['q'] = $search;
+                }
+                if (isset(STATUSES[$filterStatus])) {
+                    $parameters['status'] = $filterStatus;
+                }
             }
             require_once dirname(__DIR__) . '/app/staff-actions.php';
             try {

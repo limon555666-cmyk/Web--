@@ -1,0 +1,11 @@
+.compare-panel { margin-bottom: 1.4rem; }
+.compare-choices { min-width: 0; margin: 0; border: 0; padding: 0; }
+.compare-choices legend { margin-bottom: .45rem; padding: 0; font-weight: 720; }
+.compare-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .45rem 1rem; }
+.compare-options span { overflow-wrap: anywhere; }
+.compare-table { min-width: 34rem; table-layout: fixed; }
+.compare-table th, .compare-table td { vertical-align: top; }
+.compare-table th:first-child { width: 9rem; }
+.compare-table .date-list { margin: 0; }
+.compare-table .date-list li:first-child { padding-top: 0; }
+.compare-table .date-list li:last-child { padding-bottom: 0; border: 0; }
